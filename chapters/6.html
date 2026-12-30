@@ -1,0 +1,433 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>山那边 · 再造一条太平洋铁路</title>
+<style>
+*{box-sizing:border-box;user-select:none;touch-action:manipulation}body{margin:0;height:100dvh;background:#080f14;display:grid;place-items:center;font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#f6e9d0}
+main{position:relative;container-type:inline-size;width:min(100vw,177.77dvh);aspect-ratio:16/9;overflow:hidden;background:#19262a url(media/61b041c3098974f52898.webp) center/cover}
+#app,#pause{position:absolute;inset:0;font-size:1.57cqw;line-height:1.56}#pause{background:#07151dd9;z-index:9;display:grid;place-items:center}#pause:empty{display:none}
+nav,.row,header,footer,.hud{display:flex;align-items:center;gap:1cqw}nav{position:absolute;right:1.5cqw;top:1.3cqw;gap:.5cqw;z-index:4}
+button,a{cursor:pointer;color:#ffdb9f;background:#10232cee;border:.12cqw solid #dea458;box-shadow:0 .25cqw .5cqw #120a0550;border-radius:.42cqw;font:inherit;font-weight:650;padding:.68cqw 1.48cqw;text-decoration:none}
+button:hover,a:hover{filter:brightness(1.18)}button:active{translate:0 .12cqw}.gold,.active{color:#14232a;background:#f6c67d}nav button{font-size:1.36cqw;padding:.45cqw .82cqw;height:3.25cqw}#sound{width:3.25cqw;border-radius:50%;padding:0;font-size:1.8cqw}
+h1,h2{font-family:"Songti SC","Noto Serif CJK SC",serif;font-weight:900;line-height:1.28;margin:.35em 0}h1{font-size:3.6cqw}h2{font-size:3.05cqw;color:#ffcf83}p{margin:.85em 0}em{font-style:normal;letter-spacing:.12em;color:#f4bd74;font-size:1.35cqw;font-weight:bold}
+.page,.paper{background:linear-gradient(120deg,#f2d6a9,#fff0d3 52%,#dfbb87);color:#33211b}.page{padding:0 2.8cqw;height:100%}.paper h2,.paper em,strong{color:#8b3925}
+header{height:6.6cqw}header b{font-size:1.3cqw;background:#913c25;color:#fff1da;padding:.25cqw 1cqw;letter-spacing:.18em}header:after{content:'';height:1px;background:#8f6443;flex:1;margin-right:18cqw}
+.frames{height:42cqw;background:#231e19;display:grid;grid-template-columns:1.12fr 1fr;grid-template-rows:1fr 1fr;gap:.53cqw;border:.32cqw solid #231e19}
+figure{margin:0;display:flex;flex-direction:column;min-height:0;overflow:hidden;animation:in .5s both}figure:first-child{grid-row:span 2}figure:nth-child(2){animation-delay:.32s}figure:nth-child(3){animation-delay:.64s}figcaption{background:#fae7c6;padding:.48cqw 1cqw;font-size:1.5cqw}figure:first-child figcaption{font-size:1.72cqw;padding:1cqw 1.4cqw}
+.art{position:relative;overflow:hidden;flex:1;container-type:size}.art i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:url(media/ee0fab55259f6c0b2933.webp);background-size:304% 204%;width:max(101cqw,101cqh);height:max(101cqh,101cqw)}.art.work i{background-image:url(media/6dff99310cd230873a29.webp);background-size:204% 204%;width:max(101cqw,179cqh);height:max(101cqh,57cqw)}
+footer{height:7.5cqw;justify-content:space-between;font-weight:bold;font-size:1.66cqw}
+.split{height:100%;display:grid;grid-template-columns:49% 51%}.paper{display:flex;flex-direction:column;justify-content:center;padding:4.5cqw 3.1cqw 2cqw;border-left:.4cqw solid #38251c}.paper p{font-size:1.74cqw;margin:.52em 0}.paper .row{margin-top:1.4cqw;flex-wrap:wrap}
+.modal{background:#091720bd;height:100%;display:grid;place-items:center}.card{padding:2.6cqw 3.3cqw;width:76%;background:#0c1d25f7;border-left:.4cqw solid #f2b55e;box-shadow:0 1cqw 5cqw #0006}.card p{font-size:1.66cqw}.card .row{margin-top:1.7cqw;flex-wrap:wrap}.card small{color:#d9c6a8;font-size:1.27cqw}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:.8cqw;margin-top:1cqw}.tabs button{text-align:left;font-size:1.48cqw}.hud{position:absolute;left:2cqw;top:1.2cqw;background:#0c1e26f5;border-left:.32cqw solid #edb25a;padding:.78cqw 1.3cqw;gap:2cqw}
+#walk{height:100%;background:linear-gradient(#0b182265,transparent 30%,transparent 71%,#08151be8)}.bottom{position:absolute;bottom:1.5cqw;left:2cqw;right:2cqw;display:flex;align-items:center;justify-content:space-between}.bottom span{background:#0a1822ed;padding:.7cqw 1.5cqw;border-left:.3cqw solid #f4ba69}.bottom button{min-width:6cqw;touch-action:none}
+#actor{position:absolute;bottom:17.8%;width:24cqw;height:21cqw;pointer-events:none}#post{position:absolute;top:32%;transform:translateX(-50%)}#post:after{content:'';position:absolute;top:100%;left:44%;border:.8cqw solid transparent;border-top-color:#ffcf82}
+.game{position:absolute;inset:0;background:#08151d9c;display:grid;place-items:center}.table{width:86cqw;height:51.5cqw;background:linear-gradient(#182f38f9,#0c1d25fa);box-shadow:0 1cqw 5cqw #0009;border:.15cqw solid #b18b57;text-align:center;padding:1.35cqw 2cqw}
+.table h2{margin:.2cqw;font-size:2.62cqw}.table p{margin:.3cqw;height:2.7cqw}#field{display:block;width:100%;height:33cqw;background:#222;touch-action:none;border:1px solid #866441}#bar{justify-content:center;margin-top:1.1cqw}#bar button{font-size:1.52cqw;padding:.55cqw 1.4cqw}
+@keyframes in{from{opacity:0;transform:translateY(.5cqw)}}.split,.card,.table{animation:in .33s both}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.frames .shot5 i{top:24%;transform:translate(-50%,-24%)}
+.frames .shot1 i,.frames .shot2 i{top:34%;transform:translate(-50%,-34%)}
+.frames .shot9 i{top:38%;transform:translate(-50%,-38%)}
+.split .shot6 i{left:69%;transform:translate(-69%,-50%)}
+#walk{animation:in .35s both}
+
+#road.book:not(.night),.comic,.page:not(#page),.paper:not(button){background:linear-gradient(115deg,#efd3a5,#ffefcf 54%,#e6be87)!important;color:#30201a}
+#road.book .mast, .comic header,.page header{height:6.5cqw!important;gap:1.1cqw!important}
+#road.book .mast em,.comic header em,.page header b{font:bold 1.35cqw/1.5 "Microsoft Yahei",sans-serif!important;background:#913c25!important;letter-spacing:.11em!important;color:#fff0d2!important;padding:.32cqw .88cqw!important}
+#road.book .mast b,.comic header h1,.page header h1{font:900 3.18cqw/1.25 "Songti SC","Noto Serif CJK SC",serif!important;letter-spacing:.045em!important;margin:0!important}
+#road.book .mast small{display:none}
+#road.book .sheet,.comic>.grid,.comic>.frames,.page>.frames{height:42.25cqw!important;gap:.53cqw!important;border:.32cqw solid #241e1b!important;background:#241e1b!important;box-sizing:border-box!important}
+#road.book .turn,.comic footer,.page footer{height:7.35cqw!important;font:bold 1.6cqw/1.4 "Microsoft Yahei",sans-serif!important}
+#road.book .turn button,.comic footer button,.page footer button,.paper .row button,.card .row button{border-radius:.38cqw!important;background:#11252c!important;border:.12cqw solid #edbc7b!important;color:#ffdeab!important;font:bold 1.58cqw/1.5 "Microsoft Yahei",sans-serif!important;padding:.66cqw 1.4cqw!important}
+#road.book .turn button:last-child,.comic footer button:last-child,.page footer button:last-child,.paper .row .gold,.card .row .gold{background:#f6c579!important;color:#13232a!important;border-color:#b98246!important}
+.comic figcaption,.page figcaption{background:#f9e5c3!important;color:#2c1c16!important;font-family:"PingFang SC","Microsoft Yahei",sans-serif!important}
+.comic figcaption strong,.page figcaption strong{color:#88381f}
+.card h2,.paper h2,.sheet h2{font-family:"Songti SC","Noto Serif CJK SC",serif}
+nav button{border-radius:.35cqw}
+#road.book:not(.night) .cell .caption{background:#f9e5c3!important;color:#2c1c16!important}
+#road.book:not(.night) .cell .caption strong{color:#88381f!important}
+#road.book .cell,.comic .art,.comic .scene,.page .art{filter:saturate(.93) sepia(.06)}
+.comic>.grid,.comic>.frames,.page>.frames{grid-template-columns:1.12fr 1fr!important}
+nav button:not(#sound):not(#mute),button#stop,button#pause{font:700 1.36cqw/1.4 "Microsoft Yahei",sans-serif!important;height:3.22cqw!important;border-radius:.36cqw!important;color:#ffe6b8!important;background:#10252dee!important;border:1px solid #d3aa6c!important;padding:.32cqw .91cqw!important}
+button#soundSwitch,nav button#mute,nav button#sound{height:3.22cqw!important;width:3.22cqw!important;border-radius:50%!important;border:1px solid #d3aa6c!important;color:#ffe6b8!important;background-color:#10252dee!important}
+nav,.tools{top:1.5cqw!important}
+
+#pause>.card{box-sizing:border-box!important;background:#10232b!important;border:1px solid #a47c50!important;border-left:.45cqw solid #e9ac5c!important;position:relative;width:63cqw!important;min-height:23cqw!important;padding:3cqw 2cqw 2.5cqw 24cqw!important;color:#ffe9be!important;display:flex!important;flex-direction:column;justify-content:center;gap:1cqw;text-align:left;box-shadow:0 1cqw 3cqw #0009}
+#pause>.card:before{content:"";position:absolute;left:2cqw;top:50%;transform:translateY(-50%);width:19cqw;height:19cqw;background:url(media/d9405470352e5515b8ae.webp) center/cover;outline:1px solid #b28852;outline-offset:.25cqw}
+#pause>.card h2{margin:0!important;font-size:2.85cqw!important;color:#ffce85!important}
+#pause>.card p,#pause>.card em,#pause>.card small{display:none!important}#pause>.card .row,#pause>.card .buttons{display:flex;flex-wrap:wrap;gap:.65cqw;margin:0!important} #pause>.card button{font:bold 1.37cqw/1.45 sans-serif!important;padding:.56cqw .9cqw!important;background:#11232b!important;color:#f8daa4!important;border-radius:.3cqw!important;border:1px solid #c79c60!important}#pause>.card button:first-child{background:#f6c579!important;color:#152733!important}
+#press{position:fixed;inset:0;display:grid;place-items:center;background:#08151b;z-index:2147483600;container-type:inline-size;color:#30251f;text-align:left}
+#paperSpread{width:95cqw;height:51cqw;box-sizing:border-box;padding:1.8cqw 3.1cqw;position:relative;isolation:isolate;box-shadow:0 .5cqw 1.9cqw #0008;background:linear-gradient(98deg,#e8c9a0,#faeacf 33%,#f4dfba 75%,#eccda0);font:500 1.56cqw/1.58 "PingFang SC","Microsoft YaHei",sans-serif;animation:spreadIn .52s both}
+@keyframes spreadIn{from{opacity:0;transform:translateY(1cqw)}}
+#paperSpread:after{content:'';position:absolute;inset:0;z-index:-1;opacity:.24;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f'%3E%3CfeTurbulence baseFrequency='.73' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23f)' d='M0 0h160v160H0z'/%3E%3C/svg%3E")}
+#press .pTop,#press .pEnd{display:flex;align-items:center;gap:1.35cqw;height:4.1cqw;border-bottom:.36cqw double #4a3425;box-sizing:border-box}
+#press .pTop b{font:900 1.83cqw "Noto Serif CJK SC",serif;letter-spacing:.12em;color:#372519}
+#press .pTop span{color:#65503d;font-size:1.23cqw;border-left:1px solid #866547;padding-left:1.35cqw}
+#press .pTop i{margin-left:auto;color:#89341d;font:bold 1.36cqw serif;letter-spacing:.18em}
+#press .pBody{height:36.5cqw;display:grid;grid-template-columns:34cqw 1fr;align-items:center;gap:3.1cqw}
+#press .pMedia{align-self:center}
+#press .pMedia img{display:block;box-sizing:border-box;width:100%;height:22.4cqw;object-fit:cover;object-position:center;border:.4cqw solid #fff2d8;outline:1px solid #836f57;box-shadow:0 .3cqw .6cqw #492c1330}
+#press .pCaption{font-size:1.43cqw;font-weight:bold;margin-top:1.25cqw;padding-left:.94cqw;border-left:.3cqw solid #9d3b25}
+#press .pCredit{font-size:1.12cqw;color:#685341;margin:.6cqw 0 0 1.24cqw}
+#press .pStory{padding-left:2.65cqw;border-left:1px solid #a88a63}
+#press .pDate{font-size:1.3cqw;font-weight:700;color:#903c22;letter-spacing:.06em}
+#press .pHeading{font:900 2.83cqw/1.32 "Songti SC","Noto Serif CJK SC",serif;color:#241e19;margin:.8cqw 0 1.2cqw}
+#press .pPara{margin-top:1.05cqw;font-size:1.53cqw;line-height:1.68;color:#30251f}
+#press .pEnd{height:6cqw;border-top:1px solid #856844;border-bottom:0}
+#press .pStamp{font:bold 2.5cqw Georgia;color:#913719}
+#press .pRule{flex:1}
+#press button{position:static;display:block;font:bold 1.5cqw/1.45 sans-serif;padding:.64cqw 1.5cqw;border:.12cqw solid #253337;border-radius:.25cqw;color:#20323a;background:transparent;cursor:pointer}
+#press #goOn{background:#152931;color:#ffe0aa}
+#press button:hover{transform:translateY(-.15cqw)}
+</style>
+<main><audio id=music src="media/4dc49b207745a4e7d857.mp3" loop></audio><section id=app></section><nav></nav><div id=pause></div></main>
+<script>
+const pv=false,$=q=>document.querySelector(q),v=$('#app'),music=$('#music'),N=n=>Array.from({length:n},(_,i)=>i),rand=n=>Math.floor(Math.random()*n),pick=a=>a[rand(a.length)],mix=a=>{for(let i=a.length-1;i>0;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a},clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),B=(s,f,g=false)=>'<button class="'+(g?'gold':'')+'" onclick="'+f+'">'+s+'</button>'
+const hero=new Image,land=new Image,work=new Image;hero.src='media/4d79e0c136effafcaae9.webp';land.src='media/61b041c3098974f52898.webp';work.src='media/6dff99310cd230873a29.webp'
+let mode='',S,J,c,ctx,keys={},paused=false,mute=false,solo=false,drag=null,tab=0,started=false
+function wake(){if(mute||paused)return;started=true;try{ctx??=new AudioContext;ctx.resume();music.volume=.55;music.play().catch(()=>{})}catch{}}
+function fx(k='tap'){if(!ctx||mute||paused)return;let a=ctx,t=a.currentTime,[hz,d]=({tap:[410,.08],wood:[165,.15],rock:[96,.24],step:[83,.085],steel:[930,.56],bell:[650,.7],wind:[150,.64]})[k]
+for(let i=0;i<2;i++){let o,g=a.createGain();if(i){o=a.createBufferSource();let b=a.createBuffer(1,Math.ceil(a.sampleRate*d),a.sampleRate),p=b.getChannelData(0);for(let j=0;j<p.length;j++)p[j]=Math.random()*2-1;o.buffer=b;let f=a.createBiquadFilter();f.frequency.value=k==='steel'?4200:k==='rock'?1700:780;o.connect(f);f.connect(g)}else{o=a.createOscillator();o.frequency.value=hz;o.frequency.exponentialRampToValueAtTime(hz*(d>.4?.98:.36),t+d);o.connect(g)}g.gain.setValueAtTime(i?.11:k==='wind'?.001:.068,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);g.connect(a.destination);o.start();o.stop(t+d)}}
+function nav(){$('nav').innerHTML=(pv&&mode!=='menu'?B('预览','menu(tab)'):'')+B('暂停','hold()')+'<button id=sound aria-label="音乐" onclick="toggle()">'+(mute?'×':'♫')+'</button>'}
+function toggle(){mute=!mute;if(mute)music.pause();else wake();nav()}
+function hold(){paused=!paused;keys={};drag=null;if(paused)music.pause();else wake();$('#pause').innerHTML=paused?'<div class=card><em>山那边</em><h2>歇一会儿</h2><div class=row>'+B('继续','hold()',1)+B('重新开始','hold();intro()')+B('历史档案','hold();archive()')+'</div></div>':''}
+function show(m,h){mode=m;v.innerHTML=h;keys={};drag=null;nav()}
+function art(i){let w=i>=6,k=w?i-6:i;return '<div class="art shot'+i+' '+(w?'work':'')+'"><i style="background-position:'+(w?k%2*100:k%3*50)+'% '+(w?k>>1:Math.floor(k/3))+'00%"></i></div>'}
+function comic(t,arr,f,b){show('story','<div class=page><header><b>第七章</b><h1>'+t+'</h1></header><div class=frames>'+arr.map(([i,m])=>'<figure>'+art(i)+'<figcaption>'+m+'</figcaption></figure>').join('')+'</div><footer>'+f+b+'</footer></div>')}
+function split(i,l,t,p,b){show('story','<div class=split>'+art(i)+'<div class=paper><em>'+l+'</em><h2>'+t+'</h2><p>'+p+'</p><div class=row>'+b+'</div></div></div>')}
+function card(l,t,p,b){show('card','<div class=modal><div class=card><em>'+l+'</em><h2>'+t+'</h2>'+p+'<div class=row>'+b+'</div></div></div>')}
+function reset(){solo=false;S={x:12,face:1,step:0,id:0,help:false,food:0,errors:0,rest:0,share:0,letter:'开春就往家里捎信',done:[],rate:35}}
+function intro(){reset();comic('山那边',[[0,'<strong>陈阿顺　广东新宁人</strong><br>临出门，阿妹拉住阿顺，把一枚铜钱缝进他的衣襟。上了船，他才摸到那块硬硬的补丁'],[1,'1865 年，阿顺跟同乡渡海去加州。听说山里招人修铁路，每月能挣 26 美元'],[2,'到了营地才知道，吃饭、住宿都得自己掏钱']],'「阿妹，等路修过山，我就回来」',B('进营地','guide()',1))}
+function guide(){split(8,'1865 年　 /　 加利福尼亚','头一班活','阿顺分到路基班。阿福在两根木桩间拉了条线。「照这条线，高的铲，低的填」<br><br>按 A、D 移动，按 E 开工。也可以点工位牌，再点「开工」',B('跟着练习','start(-1)',1)+B('直接上工','walk(0)'))}
+const names=['整平路基','运碎石','配选枕木','校正钢轨','打道钉','隧道凿岩','核对工钱','分米','雪中送信'],spots=['土坡','料场','枕木堆','铺轨处','铺轨处','隧道口','账房','伙房','营地'],xs=[40,28,68,44,71,86,14,36,13],years=['1865 年秋','1865 年秋','1866 年春','1866 年春','1866 年春','1866 年冬','1867 年春','1867 年六月','1867 年冬']
+function menu(t=0){tab=t;let a=t?names:['人物前史','上工教学','第一班活','隧道换班','停工那天','家书','尾声','历史档案'];show('menu','<div class=split>'+art(6)+'<div class=paper><em>终章　 /　 快速预览</em><h2>山那边</h2><div class=row>'+B('故事节点','menu()',!t)+B('工序试玩','menu(1)',t)+'</div><div class=tabs>'+a.map((s,i)=>B(s,'jump('+i+')')).join('')+'</div></div></div>')}
+function jump(i){reset();if(tab){solo=true;start(i)}else [intro,guide,()=>walk(0),tunnel,strike,letter,warning,archive][i]()}
+function walk(id){S.id=id;S.time=0;S.aim=null;S.moving=false;show('walk','<div id=walk><canvas id=plain width=1440 height=810 style="position:absolute;width:100%;height:100%"></canvas><canvas id=actor width=360 height=315></canvas><div class=hud><em>'+years[id]+'　'+([2,6,7].includes(id)?'营地':'山口')+'</em><b>'+names[id]+'</b>　'+(id+1)+' / 9</div><button class=gold id=post style="left:'+xs[id]+'%" onclick="S.aim=xs[S.id]">'+spots[id]+'</button><div class=bottom><div class=row><button data-dir="-1">◀</button><button data-dir="1">▶</button></div><span id=msg>点工位牌走过去，按 E 开工</span>'+B('开工 E','visit()',1)+'</div></div>');drawWalk(0)}
+function visit(){if(Math.abs(S.x-xs[S.id])<8)start(S.id);else{$('#msg').textContent='走近'+spots[S.id]+'再开工';S.aim=xs[S.id]}}
+function drawWalk(dt){
+ let d=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),old=S.x
+ if(d)S.aim=null
+ if(S.aim!=null)d=Math.sign(S.aim-S.x)
+ S.x=clamp(S.x+d*Math.min(dt*.021,S.aim==null?100:Math.abs(S.aim-S.x)),6,94)
+ if(S.aim===S.x)S.aim=null
+ let q=Math.floor(S.step/6.7);S.step+=Math.abs(S.x-old);if(Math.floor(S.step/6.7)>q)fx('step')
+ S.moving=old!==S.x;if(d)S.face=d
+ $('#msg').textContent=Math.abs(S.x-xs[S.id])<8?'已到'+spots[S.id]+'，按 E 开工':'前往'+spots[S.id]+'　·　A / D 或点工位牌'
+ let a=$('#actor'),g=a.getContext('2d');a.style.left=S.x-12+'%';g.clearRect(0,0,360,315)
+ g.save();g.translate(180,309);g.scale(.84*S.face,.84);g.fillStyle='#28130685';g.beginPath();g.ellipse(0,-4,60,8,0,0,7);g.fill()
+ let n=S.moving?[1,2,3,2][Math.floor(S.step/3.35)%4]:0
+ if(hero.naturalWidth)g.drawImage(hero,256*n,320*[2,2,0,0,0,3,0,1,3][S.id],256,320,-128,-313,256,320);g.restore()
+ let p=$('#plain').getContext('2d');p.clearRect(0,0,1440,810)
+ let winter=S.id===5||S.id===8,camp=[2,6,7].includes(S.id)
+ if((camp||winter)&&valley.naturalWidth)p.drawImage(valley,0,winter?667:0,1182,winter?663:663,0,0,1440,810)
+ else if(land.naturalWidth)p.drawImage(land,0,0,1440,810)
+ if(S.id===1){for(let n=0;n<63;n++) {let x=403+Math.sin(23*n)*(76-n),y=626-n*.95; p.fillStyle=['#766351','#ab8a6b','#51483e'][n%3];p.strokeStyle='#33261c';p.beginPath();p.moveTo(x-14,y);p.lineTo(x-9,y-12);p.lineTo(x+5,y-13);p.lineTo(x+14,y-1);p.closePath();p.fill();p.stroke()}}
+ if(S.id===0){for(let x of [494,661]){p.fillStyle='#382017';p.fillRect(x,580,10,52);p.fillStyle='#e4b376';p.fillRect(x+1,581,4,47)}p.fillStyle='#ffe1a3';p.fillRect(493,593,178,3)}
+ if([3,4].includes(S.id)){
+ for(let x=-20;x<1480;x+=76){p.save();p.translate(x,673);p.transform(1,0,(x-720)*.00032,1,0,0);p.fillStyle='#241610';p.fillRect(0,0,43,64);p.fillStyle='#865031';p.fillRect(2,2,39,55);p.fillStyle='#bf8962';p.fillRect(3,2,4,54);p.fillStyle='#49291b';p.fillRect(18,5,2,47);p.restore()}
+ for(let y of [681,716]){p.fillStyle='#1a191b';p.fillRect(0,y,1440,14);p.fillStyle='#705046';p.fillRect(0,y+3,1440,6);p.fillStyle='#c9bba6';p.fillRect(0,y,1440,3);if(S.id===4)for(let x=0;x<1460;x+=76){p.fillStyle='#272020';p.fillRect(x,y-3,8,6)}}}
+ if(winter){p.fillStyle='#fffde8bf';for(let j=0;j<170;j++)p.fillRect((j*193+S.time*.04)%1440,(j*67+S.time*(.06+j%4*.03))%810,2+j%4,2+j%4)}
+ let shade=p.createLinearGradient(0,0,0,810);shade.addColorStop(0,'#07121b77');shade.addColorStop(.23,'transparent');shade.addColorStop(.82,'transparent');shade.addColorStop(1,'#07121bee');p.fillStyle=shade;p.fillRect(0,0,1440,810)
+
+}
+function tunnel(){split(7,'1866 年冬　 /　 内华达山脉','轮到谁抡锤','阿福搓了搓冻僵的手。「我先喊一遍，你记住哪下敲，哪下转」<br><br>替阿福多干一轮，他能放慢口令。按时换班，少干一轮，口令也更快',B('替他一轮','S.help=true;walk(5)',1)+B('按时换班','walk(5)'))}
+function strike(){split(3,'1867 年六月　 /　 山中营地','锤声停了','阿顺问阿福：「一样在山里干活，怎么他们吃住都不用掏钱，工钱还比咱们高？」<br><br>大伙停工，要求月薪涨到 40 美元，每天少干一小时。公司断了补给，隔壁棚来借米了',B('分给隔壁两份','S.share=2;walk(7)',1)+B('留给本棚','walk(7)'))}
+function letter(){split(8,'1867 年冬　 /　 山口','给阿妹的信','大伙断了粮，又受到威胁，只好复工。到了冬天，山路已经让雪封了<br><br>'+(S.share?'上回借米的工友送来一张近路图，标出了避风的小径':'上回多留了两份米，阿顺能多带两块饭团')+'。明早有人下山，答应捎封信<br><br>阿顺把衣襟里的铜钱拆下来，放进信封。还想跟阿妹说点什么？',B('说说近况','writeNote(0)',1)+B('问问家里','writeNote(1)'))}
+function writeNote(i){S.letter=i?'去年种下的那棵龙眼，长到窗台了没有？':'我在山里交了个朋友，叫阿福。他说回乡要来咱家吃饭';walk(8)}
+function warning(){card('1867 年冬　 /　 下工后','接下来涉及山难与死亡','<p>如感到不适，可以直接阅读历史档案</p>',B('继续故事','end()',1)+B('历史档案','archive()'))}
+function end(){comic('山那边',[[4,'信捎走后的第三天，雪崩埋了工棚。阿福和工友挖了一夜，没能救回阿顺'],[5,'开春后，阿妹收到一封信。拆封时，一枚铜钱滚到桌脚'],[9,'1869 年 5 月 10 日，两条铁路在犹他领地接轨。阿福跟着人群往前挤，想看一眼那两台机车']],'阿妹把信又读了一遍',B('读信','readNote()',1))}
+function readNote(){split(5,'广东新宁　 /　 家书','阿妹，见字如面','这山高得很。底下还穿单衣，山顶已经落雪了<br><br>'+S.letter+'<br><br>铜钱收好。等我回去，你再替我缝上<br><br>阿兄　顺',S.done.includes(6)?B('翻开工账','ledger()',1):B('历史档案','archive()',1))}
+function ledger(){card('山那边　 /　 工账','阿顺的工账','<p>1865 年秋　刚到加州，月薪 26 美元</p><p>1867 年春　月薪 35 美元，扣去食宿和日用品，寄回家 '+S.balance+' 美元</p><p>1867 年六月　'+(S.share?'借给隔壁棚两份米':'米留给了本棚')+'</p><p>1867 年冬　信和铜钱一起捎回了新宁</p>',B('历史档案','archive()',1))}
+function archive(){show('card','');showPress()}
+function next(i){if(i===-1)return walk(0);if(i===4)return tunnel();if(i===6)return strike();if(i===7)return letter();if(i===8)return warning();walk(i+1)}
+function finish(text){let i=J.id;fx('bell');if(i>=0&&!solo)S.done.push(i)
+ if(solo)return card('单项试玩',names[i],'<p>'+text+'</p>',B('再来一次','start('+i+')',1)+B('换一项','menu(1)'))
+ let arr=[6,6,6,6,6,7,8,3,4]
+ split(i<0?6:i===8?8:arr[i],i<0?'练习结束':years[i]+'　 /　 '+names[i],i<0?'白线对齐了':['第一段路基','石子到了','枕木就位','两条铁轨','一段新路','换班了','寄回去的钱','米袋见底','信捎走了'][i],text,B(i<0?'正式上工':i===8?'回工棚':'继续','next('+i+')',1))}
+const tips=['把白线以上的土拖到低处，也可以先点高处，再点低处','点石堆推车，装满两堆就去右上角卸料。也可用方向键','把枕木拖进同样长的虚线框，或先点木料再点空位','拖动铁轨两端的圆钮，对齐金线后落轨。下方按键可微调','游标进入金色区域时按空格或点落锤，每颗敲两下','听阿福示范，再按顺序敲锤、转钎','对照左边的收条，点出右边多扣的一笔','每人一份，余米由你分。本棚多留的米可以做成路上的干粮','先取信，再到驿站。每走一格吃一份干粮，沿途可补给']
+const valley=new Image;valley.src='media/a5c73a88dcaa84d90448.webp';const mat=new Image;mat.src='media/eab1d72b9da522746273.webp'
+function texture(n){if(!mat.naturalWidth)return;let w=mat.naturalWidth,h=mat.naturalHeight/4;c.drawImage(mat,w*.198,n*h+6,w*.604,h-12,0,0,1200,486)}
+function route(j,start,end){
+ let q=[[start,[]]],seen=new Set([start])
+ for(let [u,a] of q){if(u===end)return a
+ for(let d of [-10,1,10,-1]){let x=u+d;if(x>=0&&x<50&&Math.abs(x%10-u%10)<=1&&!seen.has(x)&&!j.rocks.includes(x)){q.push([x,a.concat(x)]);seen.add(x)}}}return null}
+function plan(j){j.pos=40;j.path=[40];j.queue=[];j.seen=new Set;j.load=j.sent=0;j.food=(S.share?15:17)+S.food;j.walked=0;j.wait=0;j.prev=40}
+function terrain(j){plan(j)
+ j.goal=j.snow?[pick([12,23,33,34])]:[pick([30,31,41]),pick([2,12,13]),pick([26,36,37]),pick([18,17,28])]
+ do{j.rocks=mix(N(50).filter(x=>![40,9,...j.goal].includes(x))).slice(0,j.snow?12:10)}
+ while(![...j.goal,9].every(n=>route(j,40,n))||route(j,40,j.goal[0]).length+route(j,j.goal[0],9).length>18)
+ if(j.snow){let a=route(j,40,j.goal[0]),b=route(j,j.goal[0],9);j.guide=a.concat(b);j.rations=[a[Math.floor(a.length/2)-1],b[Math.floor(b.length/2)],pick([11,25,38].filter(n=>!j.rocks.includes(n)))].filter(Number.isInteger)}
+}
+function goTo(p){let j=J;if(j.rocks.includes(p))return miss('石堆挡住了路');let a=route(j,j.pos,p);if(!a)return miss('此路不通');j.queue=a;j.wait=0}
+function updateTrip(j,dt){if(j.wait>0)j.wait-=dt
+ if(j.wait<=0&&j.queue.length){let p=j.queue.shift(),d=[-1,-10,10,1].indexOf(p-j.pos);if(d>=0)act(d);else j.queue=[]}}
+function repeatTrip(){plan(J);hint(tips[J.i])}
+function cellXY(p){return [144+101*(p%10),106+80*Math.floor(p/10)]}
+function trail(j){
+ let prev=j.pos
+ for(let p of j.queue){line(...cellXY(prev),...cellXY(p),'#ffbe59',5);disk(...cellXY(p),5,cream);prev=p}
+ let [x,y]=cellXY(j.pos),[a,b]=cellXY(j.prev),f=clamp(j.wait/152,0,1)
+ x+=(a-x)*f;y+=(b-y)*f
+ if(j.snow){disk(x,y,29,'#152e37',gold);text('顺',x,y,26);if(j.seen.has(j.goal[0]))box(x+12,y-27,25,17,cream,ink)}
+ else{line(x-42,y-16,x-22,y-2,ink,7);wood(x-33,y-16,66,30,true)
+ for(let m=0;m<j.load;m++)rock(x-14+m*28,y-18,17)
+ for(let u of [-19,19]){disk(x+u,y+16,12,ink,gold);disk(x+u,y+16,5,'#ab7e56')}}
+}
+function cue(j){j.notes=mix([0,1,0,1,rand(2)]).slice(0,j.round+2);j.n=0;j.t=0;j.heard=-1;j.listen=true;hint('记住阿福的口令，等他示范完再接手')}
+function rhythm(j){
+ let u=Math.floor(j.t/j.beat)
+ if(j.listen&&u<j.notes.length&&u!==j.heard){j.heard=u;fx(j.notes[u]?'wood':'steel')}
+ if(j.listen&&u>=j.notes.length){j.listen=false;hint('轮到你了，照刚才的顺序敲锤、转钎')}
+ box(48,35,305,58,'#0b1d25ed',gold);text('第 '+j.round+' 班　/　'+j.limit+' 班',201,64,26)
+ box(70,297,1060,162,'#081820ed','#ac8153')
+ text(j.listen?'听口令':'轮到你',209,377,30,gold)
+ j.notes.forEach((a,n)=>{let x=409+n*145,lit=j.listen?u===n:n===j.n,done=!j.listen&&n<j.n
+ disk(x,376,49,lit?'#f2bf6c':done?'#326252':'#263840',lit?cream:'#a48660')
+ text(done?'✓':(j.listen&&lit)||(!j.listen&&j.err>=2)?(a?'转':'敲'):'·',x,374,35,lit?ink:cream)})
+}
+function beat(k){let j=J;if(j.listen)return
+ if(j.notes[j.n]!==k){j.err++;fx('rock');cue(j);hint('顺序不对，再听一遍');return}
+ fx(k?'wood':'steel');j.n++
+ if(j.n===j.notes.length){if(j.round===j.limit)return finish('换班的人提着灯进来。走出洞口，两人才发现外头又下雪了');j.round++;cue(j)}}
+function cash(j){
+ texture(2);box(108,23,984,437,'#f5e6c8ee','#825432');line(604,33,604,451,'#ad875c',2)
+ text('伙房收条',350,73,32,ink);text('工头的账　·　月薪 $35',844,73,28,ink)
+ j.cost.forEach((x,n)=>{let y=155+n*78
+ line(158,y+32,550,y+32,'#b5966b',1);text(['伙食','住宿','日用品'][n],263,y,25,ink);text('$ '+x,468,y,29,ink)
+ box(652,y-31,391,62,j.checked&&n===j.wrong?'#b9c9a7':'#ebd2ac','#916741')
+ text(['伙食','住宿','日用品'][n],757,y,25,ink);text('$ '+(x+(!j.checked&&n===j.wrong?j.diff:0)),938,y,29,ink)})
+ text(j.checked?'已改正　✓':'找出多扣的一笔',350,402,28,'#81351f')
+ text(j.checked?'寄回家　$ '+j.val:'点右侧账目核对',844,402,30,'#81351f')
+}
+function checkCost(n){if(J.checked)return;if(n!==J.wrong)return miss('这笔和收条一致，再看看另外两笔')
+ J.checked=true;fx('bell');$('#bar').innerHTML=J.moneyBtns;hint('追回 '+J.diff+' 美元。用月薪减去三笔费用，把余钱装进信封')}
+function rice(j){let left=j.total-j.qty.reduce((a,b)=>a+b)
+ text('锅里还剩 '+left+' 份　·　'+(left?'先分够各棚的口粮':'确认后交给各棚'),600,43,29,gold)
+ for(let n=0;n<3;n++){let x=220+380*n,diff=j.qty[n]-j.need[n]
+ box(x-165,81,330,354,'#112730e8',diff>=0?teal:'#b4854a')
+ text(['本棚','山脚棚','隧道棚'][n],x,123,30,gold);text(j.need[n]+' 人　·　'+(diff<0?'还缺 '+(-diff)+' 份':diff?'多 '+diff+' 份':'刚好够'),x,172,24,diff<0?cream:teal)
+ c.beginPath();c.arc(x,232,83,0,Math.PI);c.fillStyle='#78462e';c.fill();for(let k=0;k<4;k++)line(x-66+k*7,264+12*k,x+66-k*7,264+12*k,'#472619',4)
+ c.beginPath();c.ellipse(x,232,84,22,0,0,7);c.fillStyle='#39241e';c.fill()
+ for(let k=0;k<j.qty[n]*17;k++){let u=k*2.4,r=Math.sqrt(k%59)/8;line(x+Math.cos(u)*r*72,232+Math.sin(u)*r*18-k*.085,x+Math.cos(u)*r*72+6,233+Math.sin(u)*r*18-k*.085,k%3?cream:'#d3b999',4)}
+ for(let d of [-1,1]){box(x+d*101-39,331,78,63,'#f1bc73');text(d===1?'＋':'−',x+d*101,361,34,ink)}text(j.qty[n],x,365,34,cream)}
+}
+function overlay(j){
+ let i=j.i
+ if(!i&&j.hand){let x=j.mx??600,y=j.my??158;line(x-78,y-80,x,y,ink,15);line(x-78,y-80,x,y,'#c58c48',9);box(x-20,y-16,59,43,'#899092',ink,14);rock(x+10,y,20)}
+ if(i===2&&j.sel>=0){let x=j.mx||392,y=j.my||80+j.sel*78,w=j.lens[j.sel]*65;c.globalAlpha=.87;wood(x-w/2,y-25,w,51,true);c.globalAlpha=1}
+ if(i===3)j.ends.forEach((e,n)=>{let x=n?1094:106,y=202+19*e;disk(x,y,25,e?gold:teal,ink);text('↕',x,y,27,ink)})
+ if(i===4){
+ let n=j.cool>0?j.hit:j.n>>1,x=106+n*195,y=93+19*(j.n%2),f=j.cool>0?Math.sin(j.cool/290*Math.PI):0
+ c.save();c.translate(x,y-42+f*47);c.rotate(-.32+.32*f);line(0,0,n>3?-131:131,-9,ink,20);line(0,0,n>3?-131:131,-9,'#be7944',12);box(-15,-29,33,58,'#959696',ink);line(-10,-23,10,-23,cream,3);c.restore()
+ if(f>.2)for(let k=0;k<7;k++){let a=3.4+k*.42;line(x+22*Math.cos(a),y+25*Math.sin(a),x+62*Math.cos(a),y+55*Math.sin(a),gold,3)}
+ text('连中 '+j.streak,1070,262,24,cream)}
+}
+
+function start(id){
+ let i=Math.max(0,id);J={id,i,t:0,n:0,sel:-1,err:0};let j=J
+ let buttons='',b=(s,k)=>B(s,'act('+k+')',1)
+ if(!i){j.soil=id<0?[4,2,3,3]:mix([1,5,2,4,1,4,4]);j.hand=0;buttons=B('放回原处','act(-1)')}
+ if(i===1||i===8){j.snow=i===8;terrain(j);buttons=['←','↑','↓','→'].map((s,k)=>b(s,k)).join('')+B('重走','repeatTrip()')}
+
+
+
+
+ if(i===2){j.lens=mix([2,3,4,5,6]);j.order=mix([2,3,4,5,6]);j.put=[];buttons=B('重新排放','start(2)')}
+ if(i===3){j.ends=[pick([-4,-3,2,4]),pick([-4,-2,3,4])];buttons=['左端 −','左端 ＋','右端 −','右端 ＋'].map((s,k)=>B(s,'act('+k+')')).join('')+b('落轨',4)}
+ if(i===4){j.streak=0;j.speeds=N(6).map(()=>1.5+rand(9)/10);j.mid=N(6).map(()=>.3+rand(40)/100);buttons=b('落锤　空格',0)}
+ if(i===5){j.round=1;j.limit=S.help?3:2;j.beat=S.help?1020:810;buttons=b('敲锤　空格',0)+B('转钎　R','act(1)')+B('再听一次','cue(J)')}
+ if(i===6){j.cost=[6+rand(4),2+rand(3),1+rand(3)];j.val=0;j.wrong=rand(3);j.diff=1+rand(3);j.moneyBtns=['−10','−1','＋1','＋10'].map((s,k)=>B(s,'act('+k+')')).join('')+b('封好信封',4)}
+ if(i===7){j.need=mix([2,3,4]);j.qty=[0,0,0];j.total=12-S.share;buttons=b('分好了',3)}
+ show('job','<div class=game><div class=table><em>'+(id<0?'练习　 /　 路基班':years[i]+'　 /　 '+(i+1)+' · 9')+'</em><h2>'+(id<0?'铲高填低':names[i])+'</h2><p id=tip>'+(id<0?'先点左边最高的土堆，再点旁边的低洼处':tips[i])+'</p><canvas id=field width=1200 height=486></canvas><div class=row id=bar>'+buttons+(id<0?B('跳过教学','walk(0)'):'')+'</div></div></div>');c=$('#field').getContext('2d');if(i===5)cue(j);draw()
+}
+function hint(t){$('#tip').textContent=t}
+function miss(t){J.err++;hint(t);fx('rock')}
+function ok(t){hint(t);fx('wood')}
+function act(k){if(paused||mode!=='job')return;let j=J,i=j.i
+ if(i===0){if(k<0){if(j.hand)j.soil[j.sel]++;j.hand=0;j.mx=null;j.my=null;hint(tips[i]);return}
+ if(!j.hand){if(j.soil[k]<=3)return miss('从白线以上的土堆取土');j.soil[k]--;j.sel=k;j.hand=1;ok('点白线下的空位填土')}
+ else{if(j.soil[k]>=3)return miss('填到白线以下的低处');j.soil[k]++;j.hand=0;ok('把剩下的土填到白线处');if(j.soil.every(x=>x===3))return finish('土填实了。阿福用鞋跟踩了踩，朝你点点头')}}
+ if(i===1||i===8){let u=j.pos%10,h=Math.floor(j.pos/10),x=u+[-1,0,0,1][k],y=h+[0,-1,1,0][k],p=y*10+x
+ if(x<0||x>=10||y<0||y>=5||j.rocks.includes(p))return miss('这边过不去，换条路')
+ if(j.snow&&j.food<=0)return miss('干粮吃完了，点「重走」重新选路')
+ j.prev=j.pos;j.pos=p;j.wait=152;j.walked++;j.path.push(p);fx('step');if(j.snow){j.food--;if(p===j.goal[0])ok('信收好了，去右上角的驿站');if(j.rations.includes(p)&&!j.seen.has(p)){j.food+=4;ok('拿到四份干粮')}}
+ if(!j.snow){
+ if(j.goal.includes(p)&&!j.seen.has(p)){if(j.load<2){j.seen.add(p);j.load++;ok(j.load===2?'车满了，去右上角卸料':'装好一堆，还能装一堆')}else hint('车满了，卸完再来')}
+ if(p===9){j.sent+=j.load;j.load=0;if(j.sent===4)return finish('最后一车道砟卸完了。阿顺把车靠在石头上，蹲下来揉了揉肩膀');ok('还剩 '+(4-j.sent)+' 堆，回去装车')}return}
+ j.seen.add(p);if(p===9){if(j.seen.has(j.goal[0]))return finish('下山的伙计把信塞进衣袋。「放心吧，我替你带下去」');hint('先去拿信')}if(!j.food){j.queue=[];hint('干粮吃完了，点「重走」换条路')}}
+ if(i===2){if(k<5){if(!j.put.includes(k)){j.sel=k;ok('对准虚线框放下')}return}
+ let target=k-5;if(j.sel<0)return miss('先选一根枕木');if(j.lens[j.sel]!==j.order[target])return miss('长短不合，换个位置')
+ j.put[target]=j.sel;j.sel=-1;ok('枕木就位，继续排下一根');if(++j.n===5)return finish('最后一根枕木放平了。阿福在两头弹上墨线，准备铺轨')}
+ if(i===3){if(k<4){let a=k>>1;j.ends[a]=clamp(j.ends[a]+(k%2?1:-1),-5,5);fx('steel');return}
+ if(j.ends.some(x=>x!==0))return miss('两端都要对准零刻度');if(++j.n===3)return finish('三段铁轨首尾对齐。阿福递过来一把长柄锤');j.ends=[pick([-3,2,4]),pick([3,-4,2])];ok('接好一段，再对齐下一段')}
+ if(i===4){if(j.cool>0)return;let n=j.n>>1;if(Math.abs(phase()-j.mid[n])>(j.err>3?.18:.12)){j.streak=0;return miss(phase()<j.mid[n]?'偏左了，再等游标靠近金色区':'偏右了，等游标回来')};j.hit=n;j.streak++;fx('steel');j.cool=290;if(++j.n===12)return finish('山下的汽笛声越来越近。第二天，他们被调到山顶的隧道班');hint(j.n%2?'再敲一下':'钉牢了，换下一颗')}
+ if(i===5)return beat(k)
+ if(i===6){if(!j.checked)return;if(k<4){j.val=clamp(j.val+[-10,-1,1,10][k],0,35);fx();return}
+ let due=35-j.cost.reduce((a,b)=>a+b);if(j.val!==due)return miss('月薪减去伙食、住宿和日用品，再核一遍');S.balance=due;return finish('扣完还剩 '+due+' 美元。阿福说，隔壁班的白人工人，吃住的钱是公司出的')}
+ if(i===7){if(k===3){if(j.qty.some((x,i)=>x<j.need[i])||j.qty.reduce((a,b)=>a+b)!==j.total)return miss('每人先分一份，再把余米分完');S.food=j.qty[0]-j.need[0];return finish((S.food?'本棚多分到 '+S.food+' 份米，给值夜的人留了一碗。':'阿顺把多出来的米分给另外两棚。')+'最后一点米熬成了粥，大家等着下山打听消息的人回来')}
+ if(k>=0&&j.qty.reduce((a,b)=>a+b)>=j.total)return miss("米分完了，先用减号收回一份");if(k>=0&&j.qty.reduce((a,b)=>a+b)<j.total)j.qty[k]++;else if(k<0&&j.qty[-1-k]>0)j.qty[-1-k]--;fx()}
+}
+function phase(){return J.i===4?.5+.48*Math.sin(J.t*.001*J.speeds[J.n>>1]):(J.t%J.beat)/J.beat}
+const ink='#211913',cream='#ffedc6',gold='#ffc167',teal='#88ddc3'
+function box(x,y,w,h,b,stroke=null,r=5){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=b;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=2;c.stroke()}}
+function line(x,y,x2,y2,col,w=3){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(x2,y2);c.stroke()}
+function text(s,x,y,size=26,col=cream){c.font='bold '+size+'px "Noto Sans CJK SC",sans-serif';c.fillStyle=col;c.textAlign='center';c.textBaseline='middle';c.fillText(s,x,y)}
+function disk(x,y,r,b,s){c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=b;c.fill();if(s){c.strokeStyle=s;c.lineWidth=3;c.stroke()}}
+function wood(x,y,w,h,sel=false){box(x,y,w,h,sel?'#dba061':'#a06942',sel?gold:ink);line(x+2,y+4,x+w-3,y+4,'#f3bd7c',3);line(x+2,y+h-5,x+w-3,y+h-5,'#563223',6)
+ for(let i=0;i<6;i++)line(x+5+(i*13)%40,y+7+i*(h-14)/6,x+w*(.55+i*.06),y+9+i*(h-14)/6,'#41201456',1.4)}
+function rail(x,y,u,v){line(x,y+11,u,v+11,'#231f1f',29);line(x,y,u,v,'#666365',24);line(x,y-8,u,v-8,'#d9d4c8',6);line(x,y+7,u,v+7,'#302a2b',6)}
+function rock(x,y,r){c.fillStyle='#746f68';c.beginPath();for(let i=0;i<7;i++)c.lineTo(x+Math.cos(i*.897)*r*(i%2?1:.85),y+Math.sin(i*.897)*r*.74);c.closePath();c.fill();c.strokeStyle='#261f20';c.lineWidth=2;c.stroke();line(x-r*.6,y-r*.4,x+r*.2,y-r*.55,'#c2b9a4',3)}
+function draw(){
+ let j=J,i=j.i,t=j.t
+ c.fillStyle='#132932';c.fillRect(0,0,1200,486)
+ if(i===8&&valley.naturalWidth)c.drawImage(valley,0,667,1182,663,0,-93,1200,675);else if(i>=4&&work.naturalWidth){let h=work.naturalHeight/2,w=work.naturalWidth/2;c.drawImage(work,i===5?w:0,i>=6?h:0,w,h,0,-95,1200,675)}
+ else if(land.naturalWidth)c.drawImage(land,0,-125,1200,675)
+ if([1,2,3,4].includes(i))texture(i===8?3:i===2?1:0);
+ box(0,0,1200,486,i===0?'#10202e44':i===5?'#08101933':[1,2,3,4].includes(i)?'#07141b84':i===8?'#20394570':'#07141bd1')
+ if(i===0){let w=1050/j.soil.length
+ for(let [n,h] of j.soil.entries()){let x=75+w*n;for(let k=0;k<h;k++){let y=406-(k+1)*57;box(x+1,y,w-3,57,k>=3?'#b36737':'#7e4d32','#37261c',2);for(let z=0;z<12;z++)disk(x+9+((z*33+k*14)%(w-19)),y+9+(z*19+n*29)%36,2+z%3,z%2?'#e9aa6266':'#45281588');line(x+2,y+3,x+w-4,y+3,'#e6b370',3)}
+ text(h===3?'✓':h>3?'＋'+(h-3):'−'+(3-h),x+w/2,440,27,h===3?teal:gold)}
+ for(let x of [54,1145])wood(x-9,125,18,284);line(53,235,1146,235,'#fff4d4',4);box(423,22,354,57,'#13242bde');text(j.hand?'找低处填土':'白线是路基高度',600,50,25)}
+ if(i===1||i===8){
+ let n=j.goal.filter(x=>j.seen.has(x)).length
+ text(i===8?'干粮 '+j.food+'　 /　 '+(n?'信已拿到':'先取信，再去驿站'):'车上 '+j.load+' / 2　 ·　 已卸 '+j.sent+' / 4',600,34,26,gold)
+ for(let p=0;p<50;p++){let x=96+p%10*101,y=68+Math.floor(p/10)*80
+ box(x,y,97,76,j.path.includes(p)?'#b87a3a9c':j.snow?'#def1f9b5':'#674328a8','#ac8b5c',4)
+ if(j.rocks.includes(p)){rock(x+48,y+42,37);if(j.snow)line(x+24,y+24,x+63,y+22,'#f2f9ff',11)}
+ else if(p===9)text(j.snow?'驿站':'卸料',x+49,y+38,24,j.snow?ink:gold)
+ else if(j.goal.includes(p)&&!j.seen.has(p)){if(j.snow){box(x+17,y+17,63,43,cream,ink);line(x+18,y+18,x+48,y+40,ink);line(x+48,y+40,x+78,y+18,ink)}else{disk(x+49,y+37,32,'#cf853a',gold);rock(x+50,y+37,22)}}
+ else if(j.snow&&j.rations.includes(p)&&!j.seen.has(p))text('＋4',x+49,y+38,25,'#214337')
+ else if(j.snow&&S.share&&j.guide.includes(p))disk(x+49,y+38,6,'#226a77')
+ }trail(j)}
+ if(i===2){text('料堆',264,38,25,gold);text('路基　 /　 '+j.n+' 根就位',846,38,25,gold)
+ for(let n=0;n<5;n++){let y=78+n*78,a=j.lens[n]*65,w=j.order[n]*65
+ if(!j.put.includes(n)&&j.sel!==n){wood(272-a/2,y,a,51,n===j.sel);for(let z=0;z<j.lens[n];z++)line(285-a/2+z*18,y+12,285-a/2+z*18,y+33,ink,3)}
+ if(j.put[n]!=null)wood(859-w/2,y,w,51)
+ else{c.setLineDash([9,5]);box(859-w/2,y,w,51,'#14272aaa',cream);c.setLineDash([]);for(let z=0;z<j.order[n];z++)line(872-w/2+z*18,y+12,872-w/2+z*18,y+33,cream,3)}}}
+ if(i===3){text('第 '+(j.n+1)+' 段　 /　 共三段',600,42,26,gold)
+ for(let x=190;x<1100;x+=130)wood(x,82,51,324)
+ rail(114,358,1087,358)
+ for(let x of [106,1094]){box(x-22,92,44,221,'#102631',gold);for(let k=-5;k<=5;k++)line(x-15,202+k*19,x+15,202+k*19,k?cream:gold,k?2:6)}
+ line(100,202,1100,202,gold,5)
+ rail(106,202+j.ends[0]*19,1094,202+j.ends[1]*19)
+ j.ends.forEach((e,n)=>text((n?'右端　':'左端　')+(e>0?'+':'')+e,n?1000:200,445,24,e?cream:teal))}
+ if(i===4){
+ if(i===4){for(let n=0;n<6;n++){let x=106+n*195;wood(x-44,60,90,231)}
+ rail(25,170,1175,170)
+ for(let n=0;n<6;n++){let x=106+n*195,y=111+Math.min(2,Math.max(0,j.n-2*n))*19;box(x-10,y,20,182-y,'#615b52',ink);box(x-24,y-12,48,23,'#b4afa3',n===(j.n>>1)?gold:ink);text(n<(j.n>>1)?'✓':n===(j.n>>1)?'▼':'',x,40,26,gold)}
+ }else{box(24,28,240,55,'#09161eda');text('凿进 '+(j.n>>1)+' / '+j.need/2,144,55,25,gold)}
+ let u=phase(),mid=i===5?.5:j.mid[j.n>>1],margin=i===4?(j.err>3?.18:.12):(j.err>2?.28:S.help?.23:.17)
+ box(85,310,1030,148,'#08161eea','#be8956')
+ if(i===5&&j.n%2){text('转钎　·　R',600,380,42,gold)}
+ else{box(145,347,910,32,'#576064');box(145+910*(mid-margin),347,1820*margin,32,'#efac49');line(145+910*u,331,145+910*u,393,'#fff9dd',9);text(i===5?'敲　·　空格':'第 '+((j.n>>1)+1)+' 颗　 ·　 '+(j.n%2?'再敲一下':'第一锤'),600,419,26,cream)}}
+ if(i===5)rhythm(j)
+ if(i===6)cash(j)
+ if(i===7)rice(j)
+ overlay(j)
+
+
+
+
+}
+function point(e){let r=$('#field').getBoundingClientRect();return [(e.clientX-r.left)*1200/r.width,(e.clientY-r.top)*486/r.height]}
+document.addEventListener('pointerdown',e=>{
+ if(!started)wake();if(paused)return
+ let dir=e.target.dataset.dir;if(dir){keys[dir<0?'a':'d']=true;e.target.setPointerCapture(e.pointerId);return}
+ if(e.target.tagName==='BUTTON'&&(parent===window||e.target.closest('#bar')))fx()
+ if(e.target.id!=='field'||mode!=='job')return
+ let [x,y]=point(e),j=J,i=j.i;drag=[x,y];e.target.setPointerCapture(e.pointerId)
+ if(i===0||i===2){j.mx=x;j.my=y}
+ if(i===3)j.grip=x<300?0:x>900?1:-1
+ if(i===6&&x>620&&y>116&&y<350)checkCost(Math.floor((y-116)/78))
+ if(!i&&x>=75&&x<1125)act(Math.floor((x-75)*j.soil.length/1050))
+ if(i===2&&y>=73&&y<463){let n=Math.floor((y-73)/78);if(n<5)act(n+(x>580?5:0))}
+ if(i===4)act(0)
+ if(i===7&&y>=320&&y<410)for(let n=0;n<3;n++){let d=x-(220+n*380);if(Math.abs(d)>52&&Math.abs(d)<155)act(d<0?-1-n:n)}
+})
+window.onpointermove=e=>{if(!drag||paused||mode!=='job')return;let [x,y]=point(e);J.mx=x;J.my=y
+ if(J.i===3&&J.grip>=0){let a=clamp(Math.round((y-202)/19),-5,5);if(a===0&&J.ends[J.grip])fx('steel');J.ends[J.grip]=a}}
+function release(e){keys.a=keys.d=false;if(drag&&mode==='job'&&!paused){let [x,y]=point(e),dx=x-drag[0],dy=y-drag[1]
+ if(!J.i&&J.hand&&x>=75&&x<1125&&Math.abs(dx)>48){let n=Math.floor((x-75)*J.soil.length/1050);if(n!==J.sel)act(n)}
+ if(mode!=='job'){drag=null;return}
+ if(J.i===2&&drag[0]<550&&x>580&&y>=73&&y<463)act(5+Math.floor((y-73)/78))
+ if(mode==="job"&&[1,8].includes(J.i)){J.queue=[];if(Math.max(Math.abs(dx),Math.abs(dy))>25)act(Math.abs(dx)>Math.abs(dy)?dx>0?3:0:dy>0?2:1)
+ else{let a=Math.floor((x-96)/101),b=Math.floor((y-68)/80);if(a>=0&&a<10&&b>=0&&b<5)goTo(b*10+a)}}}drag=null}
+window.onpointerup=release;window.onpointercancel=()=>{keys={};drag=null}
+window.onkeydown=e=>{let k=e.key.toLowerCase();if(e.ctrlKey||e.metaKey||e.altKey)return
+ if(k===' '||k.startsWith('arrow'))e.preventDefault()
+ if(e.repeat)return;if(!started)wake()
+ if(k==='escape'||k==='p')return hold();if(paused)return
+ if(pv&&k==='m')return menu(tab)
+ keys[k]=true
+ if(mode==='walk'&&(k==='e'||k===' '))visit()
+ else if(mode==='job'){let d=['a','w','s','d','arrowleft','arrowup','arrowdown','arrowright'].indexOf(k)
+ if([1,8].includes(J.i)&&d>=0){J.queue=[];act(d%4)}
+ if([4,5].includes(J.i)&&k===' ')act(0);if(J.i===5&&k==='r')act(1)}
+}
+window.onkeyup=e=>keys[e.key.toLowerCase()]=false
+document.onvisibilitychange=()=>{if(document.hidden&&!paused&&['walk','job'].includes(mode))hold()}
+window.onblur=()=>{keys={};drag=null}
+let last=performance.now()
+function tick(t){let dt=Math.min(55,t-last);last=t
+ let target=mode==='job'?(J.i===5?.23:.44):.63
+ if(started&&!paused&&!mute)music.volume+=(target-music.volume)*dt/460
+ if(!paused){S.time=(S.time||0)+dt;if(mode==='walk')drawWalk(dt);if(mode==='job'){J.t+=dt;if([1,8].includes(J.i))updateTrip(J,dt);if(mode!=="job"){requestAnimationFrame(tick);return}J.cool=Math.max(0,(J.cool||0)-dt);draw()}}
+ requestAnimationFrame(tick)}
+reset();pv?menu():intro();requestAnimationFrame(tick)
+</script><script>
+(()=>{let mine=false
+addEventListener('message',e=>{if(e.source!==parent)return;
+if(document.getElementById('press'))return;if(e.data==='pauseHub'){mine=!paused;if(mine)hold()}
+if(e.data==='resumeHub'){if(mine&&paused)hold();mine=false;window.focus()}
+})
+parent.postMessage('ready','*')
+})()
+</script><script>function showPress(){
+if(document.getElementById('press'))return
+const [title,place,day,heading,paras,cap,credit]=["山那边", "犹他领地 · 普罗蒙特里峰", "1869 年 5 月 10 日", "两条铁路在这里接轨", ["这一天，中央太平洋铁路与联合太平洋铁路接轨，美国第一条横贯大陆的铁路通车。", "斯坦福大学研究项目估计，约有 1.5 万至 2 万名华工参与了西段建设。他们在山中凿开隧道，也曾遭遇掩埋营地的雪崩。", "1867 年 6 月，华工举行罢工，要求提高工钱、缩短工时。铁路公司切断粮食供应，工人被迫复工。"], "两列机车在普罗蒙特里峰相向停靠", "安德鲁·J·拉塞尔　/　KSL 历史照片"]
+const wrap=document.createElement('div');wrap.id='press'
+wrap.innerHTML='<div id="paperSpread"><div class="pTop"><b>再造一条太平洋铁路</b><span>'+title+'</span><i>'+ (6===6?'历史档案':'新闻档案')+'　/　0'+(6+1)+'</i></div><div class="pBody"><div class="pMedia"><img src="media/87029e3862a62fc0dd70.jpeg"><div class="pCaption">'+cap+'</div><div class="pCredit">'+credit+'</div></div><div class="pStory"><div class="pDate">'+place+'　 /　 '+day+'</div><div class="pHeading">'+heading+'</div>'+paras.map(p=>'<div class="pPara">'+p+'</div>').join('')+'</div></div><div class="pEnd"><div class="pStamp">0'+(6+1)+'</div><div class="pRule"></div><button id="goBack">返回选章</button><button id="goOn">'+(6===6?'回到首章':'下一章')+'　→</button></div></div>'
+document.body.append(wrap)
+const send=n=>{if(parent!==window)parent.postMessage(n,'*');else if(n==='exit')location.reload();else location.href=((6+1)%7)+'.html'}
+wrap.querySelector('#goBack').onclick=()=>send('exit')
+wrap.querySelector('#goOn').onclick=()=>send('nextChapter')
+wrap.onpointerdown=wrap.onpointerup=e=>e.stopPropagation()
+wrap.addEventListener('click',e=>e.stopPropagation())
+document.addEventListener('keydown',e=>{if(document.getElementById('press')){e.stopImmediatePropagation();if(e.key==='Escape')send('exit')}},true)
+parent.postMessage('read','*')
+}
+</script><script>(()=>{
+let beat=0,joined=false,waiting=true,prevStop=false,prevMute=false
+const standalone=parent===window
+const send=msg=>{if(!standalone)parent.postMessage(msg,'*')}
+function check(){
+ const off=!!(paused),quiet=!!(mute)
+ if(!waiting&&quiet!==prevMute)send(quiet?'chapterMuted':'chapterOn');if(!waiting&&(off!==prevStop||quiet!==prevMute)){
+   send(off||quiet?'audioStop':'audioResume')
+   prevStop=off;prevMute=quiet
+ }
+ if(!waiting&&!joined&&!music.paused){joined=true;send('audioLive')}
+}
+function begin(secs,silent){
+ waiting=false
+ if(silent){toggle();check();return}
+ try{music.currentTime=secs;wake()}catch{}
+ check()
+}
+if(standalone)begin(0,false)
+else{
+ addEventListener('message',e=>{if(e.source===parent&&typeof e.data?.beatHub==='number')beat=e.data.beatHub;if(e.source===parent&&e.data?.musicHandoff&&waiting)begin(e.data.at,e.data.muted)})
+ send('audioRequest')
+ document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled||b.matches('#mute,#soundSwitch,#sound,[data-m],[data-pin],[data-k],[data-dir],[data-d]'))return
+ if(b.closest('#board,#bar,#controls,.station,.tool,.toolshelf,.order,.colors,.palette')||/equip\(|restock\(|slot\(|pick\(|pack\(|move\(|act\(|fx\(|sound\(/.test(b.getAttribute('onclick')||''))return
+ const t=b.textContent.trim()
+ if(!/开始|进入|继续|下一|交班|出门|上班|上工|教学|练习|接班|返回|暂停|重来|重开|档案|跳过|上一|回到|开工|听留言|看信|知道了|阅读|首页|重看|出发/.test(t))return
+ send(/下一章|首章|上工|正式|重新开始/.test(t)?'stampHub':/下一页|看信|档案|听留言/.test(t)?'paperHub':'tapHub')
+},true)
+ document.addEventListener('click',e=>{if(e.target.id==='goOn')send('audioNext')},true)
+}
+for(let type of ['pointerdown','keydown','click'])addEventListener(type,()=>{
+ if(!joined&&!waiting&&beat>0&&music.paused){music.currentTime=beat;beat=0}if(!joined&&!waiting&&!(paused)&&!(mute)){try{wake()}catch{}}
+ queueMicrotask(check)
+},true)
+setInterval(check,40)
+})()
+</script></html>

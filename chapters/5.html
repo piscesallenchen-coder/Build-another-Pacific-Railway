@@ -1,0 +1,287 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>一天有多少小时 · 再造一条太平洋铁路</title>
+<style>
+*{box-sizing:border-box;user-select:none;touch-action:manipulation}body{margin:0;height:100dvh;background:#080f14;display:grid;place-items:center;font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#f6e9d0}
+main{position:relative;container-type:inline-size;width:min(100vw,177.77dvh);aspect-ratio:16/9;overflow:hidden;background:#19262a url(media/ffc18d3c47385cced6e6.webp) center top/100% 200%}
+#app,#pause{position:absolute;inset:0;font-size:1.57cqw;line-height:1.56}#pause{background:#07151dd9;z-index:9;display:grid;place-items:center}#pause:empty{display:none}
+nav,.row,header,footer,.hud{display:flex;align-items:center;gap:1cqw}nav{position:absolute;right:1.5cqw;top:1.3cqw;gap:.5cqw;z-index:4}
+button,a{cursor:pointer;color:#ffdb9f;background:#10232cee;border:.12cqw solid #dea458;box-shadow:0 .25cqw .5cqw #120a0550;border-radius:.42cqw;font:inherit;font-weight:650;padding:.68cqw 1.48cqw;text-decoration:none}
+button:hover,a:hover{filter:brightness(1.18)}button:active{translate:0 .12cqw}.gold,.active{color:#14232a;background:#f6c67d}nav button{font-size:1.36cqw;padding:.45cqw .82cqw;height:3.25cqw}#sound{width:3.25cqw;border-radius:50%;padding:0;font-size:1.8cqw}
+h1,h2{font-family:"Songti SC","Noto Serif CJK SC",serif;font-weight:900;line-height:1.28;margin:.35em 0}h1{font-size:3.6cqw}h2{font-size:3.05cqw;color:#ffcf83}p{margin:.85em 0}em{font-style:normal;letter-spacing:.12em;color:#f4bd74;font-size:1.35cqw;font-weight:bold}
+.page,.paper{background:linear-gradient(120deg,#f2d6a9,#fff0d3 52%,#dfbb87);color:#33211b}.page{padding:0 2.8cqw;height:100%}.paper h2,.paper em,strong{color:#8b3925}
+header{height:6.6cqw}header b{font-size:1.3cqw;background:#913c25;color:#fff1da;padding:.25cqw 1cqw;letter-spacing:.18em}header:after{content:'';height:1px;background:#8f6443;flex:1;margin-right:18cqw}
+.frames{height:42cqw;background:#231e19;display:grid;grid-template-columns:1.12fr 1fr;grid-template-rows:1fr 1fr;gap:.53cqw;border:.32cqw solid #231e19}
+figure{margin:0;display:flex;flex-direction:column;min-height:0;overflow:hidden;animation:in .5s both}figure:first-child{grid-row:span 2}figure:nth-child(2){animation-delay:.32s}figure:nth-child(3){animation-delay:.64s}figcaption{background:#fae7c6;padding:.48cqw 1cqw;font-size:1.5cqw}figure:first-child figcaption{font-size:1.72cqw;padding:1cqw 1.4cqw}
+.art{position:relative;overflow:hidden;flex:1;container-type:size}.art i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:url(media/86583d995f3216899551.webp);background-size:304% 204%;width:max(101cqw,101cqh);height:max(101cqh,101cqw)}.art.work i{background-image:url(media/86583d995f3216899551.webp);background-size:204% 204%;width:max(101cqw,179cqh);height:max(101cqh,57cqw)}
+footer{height:7.5cqw;justify-content:space-between;font-weight:bold;font-size:1.66cqw}
+.split{height:100%;display:grid;grid-template-columns:49% 51%}.paper{display:flex;flex-direction:column;justify-content:center;padding:4.5cqw 3.1cqw 2cqw;border-left:.4cqw solid #38251c}.paper p{font-size:1.74cqw;margin:.52em 0}.paper .row{margin-top:1.4cqw;flex-wrap:wrap}
+.modal{background:#091720bd;height:100%;display:grid;place-items:center}.card{padding:2.6cqw 3.3cqw;width:76%;background:#0c1d25f7;border-left:.4cqw solid #f2b55e;box-shadow:0 1cqw 5cqw #0006}.card p{font-size:1.66cqw}.card .row{margin-top:1.7cqw;flex-wrap:wrap}.card small{color:#d9c6a8;font-size:1.27cqw}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:.8cqw;margin-top:1cqw}.tabs button{text-align:left;font-size:1.48cqw}.hud{position:absolute;left:2cqw;top:1.2cqw;background:#0c1e26f5;border-left:.32cqw solid #edb25a;padding:.78cqw 1.3cqw;gap:2cqw}
+#walk{height:100%;background:linear-gradient(#0b182265,transparent 30%,transparent 71%,#08151be8)}.bottom{position:absolute;bottom:1.5cqw;left:2cqw;right:2cqw;display:flex;align-items:center;justify-content:space-between}.bottom span{background:#0a1822ed;padding:.7cqw 1.5cqw;border-left:.3cqw solid #f4ba69}.bottom button{min-width:6cqw;touch-action:none}
+#actor{position:absolute;bottom:17.8%;width:24cqw;height:21cqw;pointer-events:none}#post{position:absolute;top:32%;transform:translateX(-50%)}#post:after{content:'';position:absolute;top:100%;left:44%;border:.8cqw solid transparent;border-top-color:#ffcf82}
+.game{position:absolute;inset:0;background:#08151d9c;display:grid;place-items:center}.table{width:86cqw;height:51.5cqw;background:linear-gradient(#182f38f9,#0c1d25fa);box-shadow:0 1cqw 5cqw #0009;border:.15cqw solid #b18b57;text-align:center;padding:1.35cqw 2cqw}
+.table h2{margin:.2cqw;font-size:2.62cqw}.table p{margin:.3cqw;height:2.7cqw}#field{display:block;width:100%;height:33cqw;background:#222;touch-action:none;border:1px solid #866441}#bar{justify-content:center;margin-top:1.1cqw}#bar button{font-size:1.52cqw;padding:.55cqw 1.4cqw}
+@keyframes in{from{opacity:0;transform:translateY(.5cqw)}}.split,.card,.table{animation:in .33s both}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.frames .art i{top:39%;transform:translate(-50%,-39%)}.frames figure:first-child i{top:50%;transform:translate(-50%,-50%)}#flat{width:100%;height:100%;position:absolute;inset:0;background:url(media/ffc18d3c47385cced6e6.webp) center top/100% 200%}#lady{position:absolute;width:26cqw;height:32.5cqw;bottom:14.3%;filter:drop-shadow(.2cqw .3cqw .16cqw #130d0c66);background:url(media/9d0af72d6b2956b543d5.webp) 0 0/400% 200%;pointer-events:none}#here{position:absolute;top:21%;transform:translateX(-50%)}#here:after{content:"";position:absolute;top:100%;left:42%;border:.8cqw solid transparent;border-top-color:#ffcb84}.table{background:#10252afa}.card{width:81%}.paper .row button{font-size:1.53cqw}.tabs{grid-template-columns:1fr 1fr}.hud{font-size:1.48cqw}.hud em{font-size:1.6cqw}.bottom{bottom:1cqw}.bottom span{font-size:1.5cqw}.bottom button{font-size:1.58cqw}.row{flex-wrap:wrap}
+.frames figure:first-child .shot0 i{top:12%;transform:translate(-50%,-12%)}.frames .shot1 i,.frames .shot2 i,.frames .shot3 i{top:21%;transform:translate(-50%,-21%)}.frames .shot5 i{top:37%;transform:translate(-50%,-37%)}.frames figure:nth-child(2) figcaption,.frames figure:nth-child(3) figcaption{font-size:1.42cqw}
+#shadow{position:absolute;bottom:14.7%;background:#25150e85;filter:blur(.22cqw);width:10cqw;height:1.15cqw;border-radius:50%;transform:translateX(-50%)} #here{top:17%} #pour{touch-action:none} .table{border-radius:.7cqw;}#field{border-radius:.4cqw} 
+#road.book:not(.night),.comic,.page:not(#page),.paper:not(button){background:linear-gradient(115deg,#efd3a5,#ffefcf 54%,#e6be87)!important;color:#30201a}
+#road.book .mast, .comic header,.page header{height:6.5cqw!important;gap:1.1cqw!important}
+#road.book .mast em,.comic header em,.page header b{font:bold 1.35cqw/1.5 "Microsoft Yahei",sans-serif!important;background:#913c25!important;letter-spacing:.11em!important;color:#fff0d2!important;padding:.32cqw .88cqw!important}
+#road.book .mast b,.comic header h1,.page header h1{font:900 3.18cqw/1.25 "Songti SC","Noto Serif CJK SC",serif!important;letter-spacing:.045em!important;margin:0!important}
+#road.book .mast small{display:none}
+#road.book .sheet,.comic>.grid,.comic>.frames,.page>.frames{height:42.25cqw!important;gap:.53cqw!important;border:.32cqw solid #241e1b!important;background:#241e1b!important;box-sizing:border-box!important}
+#road.book .turn,.comic footer,.page footer{height:7.35cqw!important;font:bold 1.6cqw/1.4 "Microsoft Yahei",sans-serif!important}
+#road.book .turn button,.comic footer button,.page footer button,.paper .row button,.card .row button{border-radius:.38cqw!important;background:#11252c!important;border:.12cqw solid #edbc7b!important;color:#ffdeab!important;font:bold 1.58cqw/1.5 "Microsoft Yahei",sans-serif!important;padding:.66cqw 1.4cqw!important}
+#road.book .turn button:last-child,.comic footer button:last-child,.page footer button:last-child,.paper .row .gold,.card .row .gold{background:#f6c579!important;color:#13232a!important;border-color:#b98246!important}
+.comic figcaption,.page figcaption{background:#f9e5c3!important;color:#2c1c16!important;font-family:"PingFang SC","Microsoft Yahei",sans-serif!important}
+.comic figcaption strong,.page figcaption strong{color:#88381f}
+.card h2,.paper h2,.sheet h2{font-family:"Songti SC","Noto Serif CJK SC",serif}
+nav button{border-radius:.35cqw}
+#road.book:not(.night) .cell .caption{background:#f9e5c3!important;color:#2c1c16!important}
+#road.book:not(.night) .cell .caption strong{color:#88381f!important}
+#road.book .cell,.comic .art,.comic .scene,.page .art{filter:saturate(.93) sepia(.06)}
+.comic>.grid,.comic>.frames,.page>.frames{grid-template-columns:1.12fr 1fr!important}
+nav button:not(#sound):not(#mute),button#stop,button#pause{font:700 1.36cqw/1.4 "Microsoft Yahei",sans-serif!important;height:3.22cqw!important;border-radius:.36cqw!important;color:#ffe6b8!important;background:#10252dee!important;border:1px solid #d3aa6c!important;padding:.32cqw .91cqw!important}
+button#soundSwitch,nav button#mute,nav button#sound{height:3.22cqw!important;width:3.22cqw!important;border-radius:50%!important;border:1px solid #d3aa6c!important;color:#ffe6b8!important;background-color:#10252dee!important}
+nav,.tools{top:1.5cqw!important}
+
+#pause>.card{box-sizing:border-box!important;background:#10232b!important;border:1px solid #a47c50!important;border-left:.45cqw solid #e9ac5c!important;position:relative;width:63cqw!important;min-height:23cqw!important;padding:3cqw 2cqw 2.5cqw 24cqw!important;color:#ffe9be!important;display:flex!important;flex-direction:column;justify-content:center;gap:1cqw;text-align:left;box-shadow:0 1cqw 3cqw #0009}
+#pause>.card:before{content:"";position:absolute;left:2cqw;top:50%;transform:translateY(-50%);width:19cqw;height:19cqw;background:url(media/5ebcf50689c037b83845.webp) center/cover;outline:1px solid #b28852;outline-offset:.25cqw}
+#pause>.card h2{margin:0!important;font-size:2.85cqw!important;color:#ffce85!important}
+#pause>.card p,#pause>.card em,#pause>.card small{display:none!important}#pause>.card .row,#pause>.card .buttons{display:flex;flex-wrap:wrap;gap:.65cqw;margin:0!important} #pause>.card button{font:bold 1.37cqw/1.45 sans-serif!important;padding:.56cqw .9cqw!important;background:#11232b!important;color:#f8daa4!important;border-radius:.3cqw!important;border:1px solid #c79c60!important}#pause>.card button:first-child{background:#f6c579!important;color:#152733!important}
+#press{position:fixed;inset:0;display:grid;place-items:center;background:#08151b;z-index:2147483600;container-type:inline-size;color:#30251f;text-align:left}
+#paperSpread{width:95cqw;height:51cqw;box-sizing:border-box;padding:1.8cqw 3.1cqw;position:relative;isolation:isolate;box-shadow:0 .5cqw 1.9cqw #0008;background:linear-gradient(98deg,#e8c9a0,#faeacf 33%,#f4dfba 75%,#eccda0);font:500 1.56cqw/1.58 "PingFang SC","Microsoft YaHei",sans-serif;animation:spreadIn .52s both}
+@keyframes spreadIn{from{opacity:0;transform:translateY(1cqw)}}
+#paperSpread:after{content:'';position:absolute;inset:0;z-index:-1;opacity:.24;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f'%3E%3CfeTurbulence baseFrequency='.73' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23f)' d='M0 0h160v160H0z'/%3E%3C/svg%3E")}
+#press .pTop,#press .pEnd{display:flex;align-items:center;gap:1.35cqw;height:4.1cqw;border-bottom:.36cqw double #4a3425;box-sizing:border-box}
+#press .pTop b{font:900 1.83cqw "Noto Serif CJK SC",serif;letter-spacing:.12em;color:#372519}
+#press .pTop span{color:#65503d;font-size:1.23cqw;border-left:1px solid #866547;padding-left:1.35cqw}
+#press .pTop i{margin-left:auto;color:#89341d;font:bold 1.36cqw serif;letter-spacing:.18em}
+#press .pBody{height:36.5cqw;display:grid;grid-template-columns:34cqw 1fr;align-items:center;gap:3.1cqw}
+#press .pMedia{align-self:center}
+#press .pMedia img{display:block;box-sizing:border-box;width:100%;height:22.4cqw;object-fit:cover;object-position:center;border:.4cqw solid #fff2d8;outline:1px solid #836f57;box-shadow:0 .3cqw .6cqw #492c1330}
+#press .pCaption{font-size:1.43cqw;font-weight:bold;margin-top:1.25cqw;padding-left:.94cqw;border-left:.3cqw solid #9d3b25}
+#press .pCredit{font-size:1.12cqw;color:#685341;margin:.6cqw 0 0 1.24cqw}
+#press .pStory{padding-left:2.65cqw;border-left:1px solid #a88a63}
+#press .pDate{font-size:1.3cqw;font-weight:700;color:#903c22;letter-spacing:.06em}
+#press .pHeading{font:900 2.83cqw/1.32 "Songti SC","Noto Serif CJK SC",serif;color:#241e19;margin:.8cqw 0 1.2cqw}
+#press .pPara{margin-top:1.05cqw;font-size:1.53cqw;line-height:1.68;color:#30251f}
+#press .pEnd{height:6cqw;border-top:1px solid #856844;border-bottom:0}
+#press .pStamp{font:bold 2.5cqw Georgia;color:#913719}
+#press .pRule{flex:1}
+#press button{position:static;display:block;font:bold 1.5cqw/1.45 sans-serif;padding:.64cqw 1.5cqw;border:.12cqw solid #253337;border-radius:.25cqw;color:#20323a;background:transparent;cursor:pointer}
+#press #goOn{background:#152931;color:#ffe0aa}
+#press button:hover{transform:translateY(-.15cqw)}
+</style>
+<main><audio id=music src="media/26061f8d6b8654ec5539.mp3" loop></audio><section id=app></section><nav></nav><div id=pause></div></main>
+<script>
+const pv=false,$=q=>document.querySelector(q),v=$('#app'),music=$('#music'),N=n=>Array.from({length:n},(_,i)=>i),rand=n=>Math.floor(Math.random()*n),pick=a=>a[rand(a.length)],mix=a=>{for(let i=a.length-1;i>0;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a},clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),B=(s,f,g=false)=>'<button class="'+(g?'gold':'')+'" onclick="'+f+'">'+s+'</button>'
+let mode='',S,J,c,ctx,keys={},paused=false,mute=false,solo=false,drag=null,tab=0,started=false
+function wake(){if(mute||paused)return;started=true;try{ctx??=new AudioContext;ctx.resume();music.volume=.44;music.play().catch(()=>{})}catch{}}
+function fx(k='tap'){if(!ctx||mute||paused)return;let a=ctx,t=a.currentTime,[hz,d]=({tap:[410,.08],wood:[165,.15],rock:[96,.24],step:[83,.085],steel:[930,.56],bell:[650,.7],wind:[150,.64]})[k]
+for(let i=0;i<2;i++){let o,g=a.createGain();if(i){o=a.createBufferSource();let b=a.createBuffer(1,Math.ceil(a.sampleRate*d),a.sampleRate),p=b.getChannelData(0);for(let j=0;j<p.length;j++)p[j]=Math.random()*2-1;o.buffer=b;let f=a.createBiquadFilter();f.frequency.value=k==='steel'?4200:k==='rock'?1700:780;o.connect(f);f.connect(g)}else{o=a.createOscillator();o.frequency.value=hz;o.frequency.exponentialRampToValueAtTime(hz*(d>.4?.98:.36),t+d);o.connect(g)}g.gain.setValueAtTime(i?.11:k==='wind'?.001:.068,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);g.connect(a.destination);o.start();o.stop(t+d)}}
+function nav(){$('nav').innerHTML=(pv&&mode!=='menu'?B('预览','menu(tab)'):'')+B('暂停','hold()')+'<button id=sound aria-label="音乐" onclick="toggle()">'+(mute?'×':'♫')+'</button>'}
+function toggle(){mute=!mute;if(mute)music.pause();else wake();nav()}
+function hold(){dir=0;if(J)J.pour=false;paused=!paused;keys={};drag=null;if(paused)music.pause();else wake();$('#pause').innerHTML=paused?'<div class=card><em>一天有多少小时</em><h2>歇一会儿</h2><div class=row>'+B('继续','hold()',1)+B('重新开始','hold();intro()')+B('新闻档案','hold();archive()')+'</div></div>':''}
+function show(m,h){mode=m;v.innerHTML=h;keys={};drag=null;nav()}
+function art(i){let w=i>=6,k=w?i-6:i;return '<div class="art shot'+i+' '+(w?'work':'')+'"><i style="background-position:'+(w?k%2*100:k%3*50)+'% '+(w?k>>1:Math.floor(k/3))+'00%"></i></div>'}
+function comic(t,arr,f,b){show('story','<div class=page><header><b>第六章</b><h1>'+t+'</h1></header><div class=frames>'+arr.map(([i,m])=>'<figure>'+art(i)+'<figcaption>'+m+'</figcaption></figure>').join('')+'</div><footer>'+f+b+'</footer></div>')}
+function split(i,l,t,p,b){show('story','<div class=split>'+art(i)+'<div class=paper><em>'+l+'</em><h2>'+t+'</h2><p>'+p+'</p><div class=row>'+b+'</div></div></div>')}
+function card(l,t,p,b){show('card','<div class=modal><div class=card><em>'+l+'</em><h2>'+t+'</h2>'+p+'<div class=row>'+b+'</div></div></div>')}
+const title='一天有多少小时',icons=new Image;icons.src='media/5912a47c3a5209933f4a.webp';const tex=new Image;tex.src='media/7ac2923eee63ed75178b.webp'
+let i=0,x=30,aim=null,step=0,face=1,dir=0,last=0,holdId=null
+const jobs=['准备早餐','擦净餐桌','收好衣物','找随身物品','给妈回电话','准备晚饭','收拾床头','半夜接铃','核对工时'],times=['08:00','09:30','10:40','13:20','17:30','18:40','21:30','23:00','07:40'],places=['灶台','餐桌','洗衣机','扶手椅','电话','餐桌','床边','床边','交班簿'],xs=[11,53,89,51,10,53,85,85,14],things=['水杯','眼镜','披肩','书','燕麦粥','苹果','鸡蛋','吐司']
+function reset(){S={meal:180,notes:0,call:false,rest:0,help:false,night:0};x=31;step=0;face=1;solo=false}
+function intro(){reset();comic(title,[[0,'<strong>刘秀兰　55 岁　辽宁人</strong><br>来纽约的第六年，秀兰接了一份住家护理的活，早八点上班，第二天早八点交班'],[1,'临出门，妈从老家打来电话。「你寄的花籽开了，等你回来，给你留一盆」'],[2,'格蕾丝摔过一跤，走路得有人陪。女儿临走时说，夜里她也常醒']],'「妈，等我歇下来再给你打」',B('接班','guide()',1))}
+function guide(){split(2,'皇后区　 /　 早上八点','她把便条递给你','「我妈习惯把东西放在顺手的地方。床边有个铃，她按了你就过去」<br><br>用 A、D 或方向键走到标记处，按 E 动手。也可以点地点，再点「开始」<br><br>交班簿上已经填了 13 小时。把被打断的饭点和夜班记下来',B('练习备餐','start(-1)',1)+B('直接上班','walk(0)'))}
+function menu(t=0){tab=t;reset();let a=t?jobs:['人物前史','接班教学','上午家务','午间来电','傍晚回电','夜间照护','交班与尾声','新闻档案'];show('menu','<div class=split>'+art(0)+'<div class=paper><em>居家护理　 /　 快速预览</em><h2>'+title+'</h2><div class=row>'+B('故事节点','menu()',!t)+B('单项试玩','menu(1)',t)+'</div><div class=tabs>'+a.map((n,k)=>B(n,'jump('+k+')')).join('')+'</div></div></div>')}
+function jump(k){reset();if(tab){solo=true;start(k)}else [intro,guide,()=>walk(0),lunch,()=>walk(4),night,()=>{S.meal=120;S.night=3;walk(8)},archive][k]()}
+function walk(k){i=k;let room=[3,4,6,7,8].includes(k);aim=null;dir=0
+if(k===7)x=49
+show('walk','<div id=flat style="background-position:center '+(room?'bottom':'top')+';filter:'+(k===7?'brightness(.6)':k===5?'sepia(.32) brightness(.72)':room&&k<5||k===8?'brightness(1.25)':'none')+'"></div><div id=shadow></div><div id=lady></div><div class=hud><em>'+(k===8?'次日 ':'')+times[k]+'</em>'+jobs[k]+'　·　'+(room?'起居室':'厨房')+'</div><button id=here class=gold style="left:'+xs[k]+'%" onclick="aim=xs[i]">'+places[k]+'</button><div class=bottom><div class=row><button data-d="-1">◀</button><button data-d="1">▶</button></div><span id=msg></span>'+B('开始 E','visit()',1)+'</div>');move(0)}
+function move(dt){let d=dir||(+!!(keys.d||keys.arrowright)-!!(keys.a||keys.arrowleft));if(d)aim=null;else if(aim!=null)d=Math.sign(aim-x)
+let old=x;x=clamp(x+d*Math.min(.024*dt,aim==null?99:Math.abs(aim-x)),7,93);if(x===aim)aim=null
+let s=step;step+=Math.abs(old-x);if(Math.floor(step/9)>Math.floor(s/9))fx('step');if(d)face=d
+let n=x===old?0:Math.floor(step/2.6)%8,l=$('#lady').style;$("#shadow").style.left=x+"%";l.left=x-13+'%';l.transform='scaleX('+face+')';l.backgroundPosition=n%4*100/3+'% '+(n>>2)*100+'%';$('#msg').textContent=Math.abs(x-xs[i])<7?'到了，按 E 开始':'点「'+places[i]+'」走过去，或按 A / D 移动'}
+function visit(){if(Math.abs(x-xs[i])<7)start(i);else aim=xs[i]}
+function lunch(){fx('bell');split(2,'12:10　 /　 饭刚热好','「能把窗帘拉开吗？」','格蕾丝想看看街对面放学的孩子。秀兰陪她坐到窗前，回来时一小时的午休只剩二十分钟<br><br>女儿又发来消息，希望她顺手把客房也收拾了',B('说明职责，吃完午饭','S.meal-=40;S.rest++;walk(3)',1)+B('先去收拾，记下加活','S.meal-=60;S.notes++;walk(3)'))}
+function bias(){split(0,'15:40　 /　 机构来电','「她想换个人」','「家属听你有口音，怕你听不懂夜里的吩咐」<br><br>秀兰把格蕾丝每天的习惯一条条说给调度听。对方改口说，那就再留一晚',B('要求书面交接，少歇一会','S.notes++;S.meal-=15;walk(4)',1)+B('先歇一会，晚上自己核对','S.rest++;walk(4)'))}
+function night(){split(3,'22:45　 /　 床边','铃放在枕头边','格蕾丝问：「你就在隔壁吧？」<br><br>夜里十一点到早七点，交班簿上填的是睡眠。每次铃响，秀兰都得起来一趟。请家属替一班，得先花半小时交接',B('请家属替第一次','S.help=true;S.meal-=30;walk(7)',1)+B('自己守夜','walk(7)'))}
+function finish(){fx('bell');if(J.train)return card('接班练习','早餐端上桌了','<p>接下来，点地点走过去，到了再按 E 开始</p>',B('正式接班','walk(0)',1))
+if(solo)return card('单项试玩',jobs[i],'<p>'+outcome()+'</p>',B('再来一次','start(i)',1)+B('换一项','menu(1)'))
+if(i===8)return ending()
+card(times[i]+'　 /　 '+jobs[i],['早餐端上了桌','桌上空出一块地方','袜子都配成了双','她把书翻到昨天那页','电话接通了','饭凉了两回','灯留了一盏','天快亮了'][i],'<p>'+outcome()+'</p>',i===4?B('陪妈聊一会儿','S.call=true;S.meal-=20;walk(5)',1)+B('报个平安，先吃饭','S.rest++;walk(5)'):B('继续',['walk(1)','walk(2)','lunch()','bias()','','walk(6)','night()','walk(8)'][i],1))}
+function outcome(){return ['格蕾丝把吐司掰了一半，推到秀兰面前','窗台上也有一盆天竺葵。秀兰想起来，妈说过这种花好养','洗衣机终于安静了。秀兰打开了自己的饭盒','格蕾丝指着书里夹的车票，说年轻时也在别人的家里带过孩子','「你那儿是不是又快黑了？」妈刚起床，正在给花浇水','格蕾丝吃完了。'+(S.call?'秀兰还记得妈刚才说，楼下的树又长高了一截':'秀兰把自己的那份也吃完了，手机里多了一张花开的照片'),'水杯和眼镜都在她伸手够得到的地方','夜里起来 '+S.night+' 次，最长一觉睡了 '+dur(S.longest),'机构排班单上只填了 13 小时，另有 11 小时没有列入'][i]}
+function dur(m){return Math.floor(m/60)+' 小时'+(m%60?' '+m%60+' 分钟':'')}
+function ending(){comic(title,[[4,'早八点，交班的人到了。秀兰在回家的地铁上睡过了站。'+(S.call?'她还想问问妈，那棵树长到几楼了':'她点开妈发来的照片，看了好几站')],[3,'这之后，她又接了许多个这样的夜班。回家的机票改了两次'],[5,'那年冬天，母亲病逝。秀兰没赶回去。妹妹说，窗台上那盆花还给她留着']],'「姐，明年春天，咱们把花换个大盆吧」',B('翻开交班簿','record()',1))}
+function record(){card('刘秀兰　 /　 一次轮班','早八点到次日早八点','<p>在岗 24 小时　　排班单列入 13 小时　　相差 11 小时</p><p>用餐休息合计 '+S.meal+' 分钟<br>夜间起身 '+S.night+' 次　　最长连续睡眠 '+dur(S.longest||0)+'</p><p>'+ (S.notes?'秀兰留下了 '+S.notes+' 份额外记录，和交班单一起交给机构':'她只能凭记忆，补写白天那几次临时加活')+'</p>',B('阅读新闻档案','archive()',1))}
+function archive(){show('card','');showPress()}
+const tips=['按便条顺序拖到托盘，或依次点选。点托盘上的食物可取回','按住抹布擦过每一处污渍，或在污渍上来回划动','翻开两张布片，找出相同的袜子','先记住她要的东西，等画面切换后按顺序找出来','拖动滑块让两条声波重合，或点加减号微调，再点接通','按住盛粥，到金色刻度内松开。照顾两个人的分量','选一件物品，再点对应位置。也可以直接拖过去','点「入睡」让时间前进，铃响时照着她的请求拿东西','翻看左页的当班记录，在右页填写交班单']
+function start(k){dir=0;i=Math.max(0,k);let j=J={train:k<0,n:0,sel:-1,t:0,msg:'',used:[],flip:[],order:mix([0,1,2,3]),dots:N(k<0?3:10).map((_,a)=>[150+a%5*220+rand(65),117+240*(a>=5)+rand(45),1]),pairs:mix([8,9,10,11,8,9,10,11]),want:mix([0,1,2,3,4,5,6,7]).slice(0,k<0?2:4),plate:[],meal:mix([4,5,6,7]).slice(0,k<0?2:3),hz:15,target:55+rand(36),level:0,bowl:38+rand(30),clock:0,calls:[72+rand(30),226+rand(28),376+rand(40)],sleep:false,bell:-1,from:0,max:0}
+if(i===6&&S.notes)j.order=[0,1,2,3];if(i===7){S.night=0;if(S.help)j.calls.shift()}
+j.stock=mix([4,5,6,7]);j.pattern=mix(N(8));j.segments=[];j.reveal=5400;j.nap=0;if(i===8&&!S.longest){S.longest=155;S.night=3}
+show('job','<div class=game><div class=table><em>'+(k<0?'接班练习':times[i])+'</em><h2>'+jobs[i]+'</h2><p id=tip>'+tips[i]+'</p><canvas id=field width=1200 height=486></canvas><div class=row id=bar></div></div></div>');c=$('#field').getContext('2d');bar();draw()}
+function bar(){let a=[B('撤回','J.plate.pop();J.until=0')+B('端上桌','serve()',1),'擦去所有茶渍','配成四双',B('再看一眼','J.t=0;J.n=0;J.until=0'),B('−','tune(-1)')+B('接通','connect()',1)+B('＋','tune(1)'),'<button id=pour class=gold>按住盛粥</button>','床头整理',B('入睡','sleep()',1),''];$('#bar').innerHTML=a[i]}
+function serve(){if(J.plate.join()==J.meal.join())finish();else{let a=J.meal.findIndex((k,n)=>J.plate[n]!==k);say('第 '+(a+1)+' 格要放'+things[J.meal[a]])}}
+function say(s){J.msg=s;J.until=J.t+2100;fx('wood')}
+function tune(n){J.hz=clamp(J.hz+n,0,100);fx('tap')}
+function connect(){if(Math.abs(J.hz-J.target)<=3)finish();else say(J.hz<J.target?'往右调一点':'往左调一点')}
+function sleep(){if(J.bell<0)J.sleep=true}
+function release(){dir=0;drag=null;if(mode!=='job'||!J.pour)return;J.pour=false;if(Math.abs(J.level-J.bowl)<9){if(++J.n===2)return finish();J.bowl=26+rand(23);say('再盛秀兰那一碗')}else say(J.level>J.bowl?'多了些，重新盛一次':'还差一点');J.level=0}
+const gold='#ffd38a',white='#ffefcf',mint='#90ddc9'
+function box(x,y,w,h,b='#132931',edge='#997454'){c.fillStyle=b;c.beginPath();c.roundRect(x,y,w,h,14);c.fill();c.strokeStyle=edge;c.lineWidth=2;c.stroke()}
+function txt(t,x,y,s=34,col=white){c.fillStyle=col;c.font='bold '+s+'px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(t,x,y)}
+function icon(k,x,y,s){if(!icons.naturalWidth)return;let w=icons.width/4,h=icons.height/3;c.drawImage(icons,k%4*w,Math.floor(k/4)*h,w,h,x-s/2,y-s/2,s,s)}
+let hit=[]
+function slot(x,y,w,h,a){hit.push([x,y,w,h,a])}
+function oval(x,y,w,h,col){c.fillStyle=col;c.beginPath();c.ellipse(x,y,w,h,0,0,7);c.fill()}
+function line(x,y,X,Y,col,w=3){c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.strokeStyle=col;c.lineWidth=w;c.stroke()}
+const ink='#47291b'
+function stamp(k,x,y,s){c.save();c.shadowColor='#241414aa';c.shadowOffsetY=6;c.shadowBlur=8;icon(k,x,y,s);c.restore()}
+function tile(k,x,y,a,s=166,on=false){box(x-s/2,y-s/2,s,s,on?'#b6783c':'#eddbb8',on?gold:'#a87949');if(k!=null)stamp(k,x,y,s*.94);slot(x-s/2,y-s/2,s,s,a)}
+function paint(j){
+if(i===0){
+box(45,29,340,424,'#fae6bd');txt('早 餐 单',215,88,40,ink);line(82,133,350,133,ink)
+j.meal.forEach((k,n)=>{let y=192+n*86;txt((j.plate[n]===k?'✓':n+1)+'　'+things[k],211,y,33,j.plate[n]===k?'#326451':ink);line(85,y+37,345,y+37,'#af8759',1)})
+j.stock.forEach((k,n)=>{let x=505+n*185;oval(x,139,84,78,'#40271996');oval(x,127,84,78,'#eedfc1');oval(x,127,74,68,'#a8a283');oval(x,127,71,66,'#f8eacb');if(!j.plate.includes(k)){stamp(k,x,122,141);slot(x-85,35,170,180,k)}})
+box(425,256,730,197,'#572d19');box(439,269,702,170,'#ab7245');j.meal.forEach((k,n)=>{let x=790+(n-(j.meal.length-1)/2)*218;box(x-98,279,196,150,'#5a3826');if(j.plate[n]!=null){stamp(j.plate[n],x,352,149);slot(x-98,279,196,150,n+10)}else txt(n+1,x,354,36,gold)})
+if(drag&&j.held>=0&&j.held<10)stamp(j.held,drag.x,drag.y,136)}
+if(i===1){
+for(let [n,[x,y,r]] of j.dots.entries())if(r>0){c.save();c.globalAlpha=r;for(let k=0;k<14;k++){let z=k*39+n;oval(x+Math.sin(z)*61,y+Math.cos(z)*49,3+k%6,3+k%4,'#491d0ac9')}
+if(n%2){oval(x,y,48,42,'#5d291597');c.strokeStyle='#3d180bd9';c.lineWidth=8;c.stroke();oval(x+6,y-4,32,28,'#a9663b50')}else for(let k=0;k<16;k++)oval(x+Math.sin(k*32)*41,y+Math.cos(k*7)*28,10,6,k%2?'#f0c479':'#5a270f')
+c.restore()}
+let m=j.dots.filter(a=>a[2]<=0).length;box(396,211,408,66);txt('已擦净　'+m+' / 10',600,242)
+if(drag){c.save();c.translate(drag.x,drag.y);c.rotate(-.27);box(-82,-55,164,110,'#397b7b');for(let n=-64;n<80;n+=15)line(n,-53,n,52,'#a1c9bc66',5);for(let n=-40;n<52;n+=17)line(-80,n,80,n,'#cae3cf99',4);c.restore()}}
+if(i===2){j.pairs.forEach((k,n)=>{let x=223+n%4*250,y=128+231*(n>>2);if(j.used.includes(n)){oval(x,y,67,67,'#102a32c9');stamp(k,x,y,113);txt('✓',x+69,y+46,51,mint)}else if(j.flip.includes(n))tile(k,x,y,n,203);else{box(x-101,y-98,202,205,'#1e1c18ac');box(x-101,y-101,202,202,'#234b54');c.setLineDash([7,6]);box(x-89,y-89,178,178,'#2e5b5d','#f1c593');c.setLineDash([])
+for(let l=0;l<8;l++)oval(x+23*Math.cos(l*.785),y+23*Math.sin(l*.785),10,10,'#c8d1ac');oval(x,y,14,14,gold);slot(x-101,y-101,202,202,n)}});$('#bar').textContent='已配好　'+j.used.length/2+' / 4 双'}
+if(i===3){let seen=j.t<j.reveal;box(69,23,1062,91);txt(seen?j.want.map(k=>things[k]).join('　·　'):'已找到 '+j.n+' / 4　'+j.want.slice(0,j.n).map(k=>things[k]).join('　'),600,65,36,gold)
+if(seen){line(87,102,87+1026*(1-j.t/j.reveal),102,mint,6);j.want.forEach((k,n)=>{tile(k,237+n*242,279,-1,206);txt(n+1,237+n*242,429,32)})}else j.pattern.forEach((k,n)=>{let x=238+n%4*239,y=214+(n>>2)*175;if(j.want.slice(0,j.n).includes(k)){oval(x,y,52,52,'#183438');txt('✓',x,y,52,mint)}else tile(k,x,y,k,156)})}
+if(i===4){
+box(66,27,1068,432,'#0d242b');let v=Math.abs(j.hz-j.target)
+c.save();c.beginPath();c.arc(192,147,84,0,7);c.clip();if(portrait.naturalWidth)c.drawImage(portrait,portrait.width/3,0,portrait.width/3,portrait.height/2,103,59,178,178);c.restore()
+txt('妈　·　辽宁',470,106,39,gold);txt(v<=3?'「秀兰，听见了吗？」':'「秀……听……见……」',570,182,33)
+for(let n=0;n<5;n++)box(891+n*37,175-n*16,24,29+n*16,n<5-Math.min(5,Math.ceil(Math.max(0,v-3)/7))?mint:'#354446','#344247')
+for(let z of [0,1]){c.beginPath();for(let l=0;l<900;l++){let a=l*.046+j.t*.002+(z?(j.hz-j.target)*.071:0);c.lineTo(150+l,280+Math.sin(a)*Math.cos(l*.007)*39)}c.lineWidth=4;c.strokeStyle=z?gold:mint;c.stroke()}
+line(150,380,1050,380,'#597478',12);line(150,380,150+j.hz*9,380,gold,9);oval(150+j.hz*9,380,23,23,white);txt(v<=3?'信号清晰，点接通':j.hz<j.target?'向右调':'向左调',600,425,28,v<=3?mint:white)}
+if(i===5){box(344,24,512,68);txt(j.n?'第二碗　秀兰':'第一碗　格蕾丝',600,58,36,gold)
+oval(605,420,217,30,'#210f0dbb');c.save();c.beginPath();c.moveTo(290,130);c.bezierCurveTo(325,512,875,512,910,130);c.closePath();c.fillStyle='#efe1c6';c.fill();c.lineWidth=16;c.strokeStyle='#4e8490';c.stroke();c.clip()
+for(let n=0;n<15;n++)oval(310+n*42,157,11,19,'#467383')
+let y=415-j.level*2.85;c.fillStyle='#d6a162';c.fillRect(270,y,660,330);oval(600,y,325,11,'#ffdd9b')
+for(let a=0;a<160;a++){oval(300+a*97%610,y+a*59%300,6,3,a%2?'#ffe8b1':'#ad732e')}c.restore()
+if(j.pour)line(600,98,600,y,'#ffda91',13)
+box(260,390-j.bowl*2.85,680,50,'#ffcf4838',gold);box(957,382-j.bowl*2.85,177,64);txt('松手区',1046,415-j.bowl*2.85,30,gold)
+for(let n=0;n<3;n++)line(483+n*100,118,492+n*100+Math.sin(j.t*.005+n)*13,82,'#ffeece66',4)}
+if(i===6){j.order.forEach((k,n)=>{let x=204+n*264;if(!j.used.includes(k))tile(k,x,120,k,181,j.sel===k);else txt('✓',x,122,51,mint)
+box(x-111,258,222,195,'#182b2bed');if(j.used.includes(n))stamp(n,x,338,126);else {c.globalAlpha=.24;icon(n,x,338,128);c.globalAlpha=1}txt(['杯垫','眼镜盒','椅背','书架'][n],x,422,30,gold);slot(x-111,258,222,195,n+4)});if(drag&&j.sel>=0)stamp(j.sel,drag.x,drag.y,150);$('#bar').textContent='已归位　'+j.used.length+' / 4'}
+if(i===7){let b=$('#bar button');b.disabled=j.sleep||j.bell>=0;b.textContent=j.sleep?'休息中':j.bell>=0?'请拿取物品':'入睡'
+box(33,20,1134,446,'#0b1c2afc');let t=j.clock
+txt('夜里起身 '+S.night+' 次',239,76,33);txt(String((23+Math.floor(t/60))%24).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0'),600,72,51,gold)
+txt('睡眠',892,74,29,mint);txt('照护',1036,74,29,gold)
+line(120,143,1080,143,'#304052',24)
+for(let [a,b] of j.segments){line(120+a*2,143,120+b*2,143,mint,22);line(120+b*2,143,120+Math.min(t,b+20)*2,143,gold,22)}
+if(j.sleep)line(120+j.from*2,143,120+t*2,143,mint,22)
+oval(120+t*2,143,14,14,white);for(let n=0;n<9;n++)txt((23+n)%24,120+n*120,185,25)
+if(j.bell>=0){txt('「帮我拿一下'+things[j.bell]+'」',600,242,35,gold);j.order.forEach((k,n)=>tile(k,278+n*215,359,k,147))}
+else{oval(250,320,64,64,'#ffe3a2');oval(276,300,61,61,'#0b1c2a');txt(j.sleep?'这一次睡了 '+Math.floor(t-j.from)+' 分钟':'她睡着了，你也歇一会儿',703,289,37);txt('最长一觉　'+dur(Math.floor(Math.max(j.max,t-j.from))),697,368,31,mint)}}
+if(i===8){txt('当 班 记 录',308,86,39,ink);line(100,123,508,123,ink)
+;['08:00　至次日 08:00','排班计薪　13 小时','用餐休息　'+S.meal+' 分钟','夜里起身　'+S.night+' 次','最长一觉　'+dur(S.longest)].forEach((t,n)=>txt(t,306,166+52*n,29,ink))
+txt('交班核对　'+(j.n+1)+' / 3',884,87,34,ink);txt(['在岗比计薪多了多久？','连续睡满五小时了吗？','用餐时间够三小时吗？'][j.n],884,169,34,ink)
+;([['5 小时','8 小时','11 小时','13 小时'],['没有','有'],['够了','不够']][j.n]).forEach((k,n)=>{let x=774+n%2*216,y=264+94*(n>>1);box(x-95,y-36,190,73);txt(k,x,y,32);slot(x-95,y-36,190,73,n)})}}
+const portrait=new Image;portrait.src='media/86583d995f3216899551.webp'
+
+function draw(){hit=[];let j=J
+$('#tip').textContent=j.t<j.until?j.msg:tips[i]
+let b=c.createLinearGradient(0,0,0,486);b.addColorStop(0,'#644337');b.addColorStop(1,'#301f1c');c.fillStyle=b;c.fillRect(0,0,1200,486)
+for(let a=0;a<240;a++){c.fillStyle=a%25?'#fbc7890c':'#12090a55';c.fillRect(a%25?Math.sin(a*39)*600:0,a*2,a%25?840:1200,2)}
+if(tex.naturalWidth){let n=[2,3,6].includes(i)?1:i===8?2:0,h=tex.height/3;c.drawImage(tex,0,n*h+7,tex.width,h-14,0,0,1200,486)}
+paint(j)}
+function act(k){let j=J;if(k<0)return
+if(i===0){if(k>=10){j.plate.splice(k-10,1);return}if(!j.plate.includes(k)&&j.plate.length<j.meal.length){j.plate.push(k);fx('wood')}else say('点托盘上的食物可以取回')}
+if(i===2&&!j.lock&&!j.used.includes(k)&&!j.flip.includes(k)){j.flip.push(k);if(j.flip.length===2){if(j.pairs[j.flip[0]]===j.pairs[k]){j.used.push(...j.flip);j.flip=[];fx('bell');if(j.used.length===8)finish()}else j.lock=j.t+800}}
+if(i===3&&j.t>=j.reveal){if(j.want[j.n]===k){fx('bell');if(++j.n===4)finish()}else say('她接下来要的是'+things[j.want[j.n]])}
+if(i===6){if(k<4)j.sel=k;else if(j.sel===k-4){j.used.push(j.sel);j.sel=-1;fx('bell');if(j.used.length===4)finish()}else say('再想想，这件东西平时放在哪儿？')}
+if(i===7&&j.bell>=0){if(j.bell===k){j.bell=-1;j.clock+=20;j.from=j.clock;fx('wood');say('陪她坐了二十分钟，再点入睡')}else say('她刚才想要的是'+things[j.bell])}
+if(i===8){if(!j.n&&k===2){j.n++;j.until=0;fx('bell')}else if(j.n===1&&k===0){j.n++;j.until=0;fx('bell')}else if(j.n===2&&k===1)finish();else say(['从二十四小时里减去排班单上的工时','把最长的一觉和五小时比一比','三小时合计一百八十分钟'][j.n])}}
+function point(e){let r=$('#field').getBoundingClientRect();return{x:(e.clientX-r.x)*1200/r.width,y:(e.clientY-r.y)*486/r.height}}
+function at(p){let a=hit.find(([x,y,w,h])=>Math.abs(p.x-x-w/2)<=w/2&&Math.abs(p.y-y-h/2)<=h/2);return a?a[4]:-1}
+function swipe(p){if(i===1){for(let a of J.dots)if(Math.hypot(p.x-a[0],p.y-a[1])<95&&a[2]>0){a[2]-=.052;if(a[2]<=0)fx('wood')}if(J.dots.every(a=>a[2]<=0))finish()}
+if(i===4)J.hz=clamp(Math.round((p.x-150)/9),0,100)}
+function standAloneUI(e){return parent===window||!!e.target.closest('#bar')}
+onpointerdown=e=>{if(!started)wake();if(paused)return;if(!e.target.closest('button')||standAloneUI(e))fx('tap')
+if(e.target.dataset.d){dir=+e.target.dataset.d;aim=null}
+if(e.target.id==='pour'){J.pour=true;J.level=0}
+if(e.target.id==='field'){e.target.setPointerCapture(e.pointerId);drag=point(e);if(i===0)J.held=at(drag);else act(at(drag));if(mode==='job')swipe(drag)}}
+onpointermove=e=>{if(mode==='job'&&drag&&!paused){drag=point(e);swipe(drag)}}
+onpointerup=e=>{if(paused)return;if(mode==='job'&&drag&&i===0){let p=point(e),k=J.held;J.held=-1;if(k>=0&&(k>=10||p.y>293||at(p)===k))act(k)}if(mode==='job'&&drag&&i===6&&J.sel>=0){let k=at(point(e));if(k>=4)act(k)}release()}
+onpointercancel=()=>{drag=null;dir=0;if(J)J.pour=false}
+onkeydown=e=>{if(!started)wake();if(e.repeat)return;let k=e.key.toLowerCase();if(k==='escape')return hold();if(paused)return;keys[k]=1;if(mode==='walk'&&k==='e')visit();if(mode==='job'&&i===5&&k===' '){e.preventDefault();J.pour=true}}
+onkeyup=e=>{keys[e.key.toLowerCase()]=0;if(e.key===' '&&!paused)release()}
+onblur=()=>{dir=0;keys={};drag=null;if(J)J.pour=false;if(!paused&&['walk','job'].includes(mode))hold()}
+function tick(t){let dt=Math.min(80,t-last);last=t
+if(!paused){if(mode==='walk')move(dt);if(mode==='job'){let j=J;j.t+=dt;if(j.lock&&j.t>=j.lock){j.lock=null;j.flip=[]}
+if(j.pour)j.level=Math.min(100,j.level+dt*.035)
+if(j.sleep){let dest=j.calls[S.night]??480;j.clock=Math.min(dest,j.clock+dt*.024);if(j.clock>=dest){j.sleep=false;j.segments.push([j.from,dest]);j.max=Math.max(j.max,dest-j.from);if(dest===480){S.longest=j.max;S.segments=j.segments;finish()}else{S.night++;j.bell=pick([0,1,2,3]);fx('bell')}}}
+if(mode==='job')draw()}}
+requestAnimationFrame(tick)}
+reset();pv?menu():intro();requestAnimationFrame(tick)
+</script><script>
+(()=>{let mine=false
+addEventListener('message',e=>{if(e.source!==parent)return;
+if(document.getElementById('press'))return;if(e.data==='pauseHub'){mine=!paused;if(mine)hold()}
+if(e.data==='resumeHub'){if(mine&&paused)hold();mine=false;window.focus()}
+})
+parent.postMessage('ready','*')
+})()
+</script><script>function showPress(){
+if(document.getElementById('press'))return
+const [title,place,day,heading,paras,cap,credit]=["一天有多少小时", "纽约 · 市政厅外", "2024 年 3 月 20 日", "护理员要求结束二十四小时班", ["当天，纽约多名华人家庭护理员在市政厅外发起绝食抗议，要求结束连续二十四小时的轮班。", "早在 2019 年，纽约州上诉法院就审理了两起相关诉讼。护理员说，病人夜里需要照顾，白天吃饭也常被打断。", "法院认可的计薪解释设有条件。要从一天中扣除八小时睡眠和三小时用餐时间，须安排相应休息，护理员还得实际连续睡满五小时。"], "纽约家庭护理员举牌抗议二十四小时轮班", "大纪元　·　2024 年 3 月"]
+const wrap=document.createElement('div');wrap.id='press'
+wrap.innerHTML='<div id="paperSpread"><div class="pTop"><b>再造一条太平洋铁路</b><span>'+title+'</span><i>'+ (5===6?'历史档案':'新闻档案')+'　/　0'+(5+1)+'</i></div><div class="pBody"><div class="pMedia"><img src="media/2650ade6f2d6eda06485.jpeg"><div class="pCaption">'+cap+'</div><div class="pCredit">'+credit+'</div></div><div class="pStory"><div class="pDate">'+place+'　 /　 '+day+'</div><div class="pHeading">'+heading+'</div>'+paras.map(p=>'<div class="pPara">'+p+'</div>').join('')+'</div></div><div class="pEnd"><div class="pStamp">0'+(5+1)+'</div><div class="pRule"></div><button id="goBack">返回选章</button><button id="goOn">'+(5===6?'回到首章':'下一章')+'　→</button></div></div>'
+document.body.append(wrap)
+const send=n=>{if(parent!==window)parent.postMessage(n,'*');else if(n==='exit')location.reload();else location.href=((5+1)%7)+'.html'}
+wrap.querySelector('#goBack').onclick=()=>send('exit')
+wrap.querySelector('#goOn').onclick=()=>send('nextChapter')
+wrap.onpointerdown=wrap.onpointerup=e=>e.stopPropagation()
+wrap.addEventListener('click',e=>e.stopPropagation())
+document.addEventListener('keydown',e=>{if(document.getElementById('press')){e.stopImmediatePropagation();if(e.key==='Escape')send('exit')}},true)
+parent.postMessage('read','*')
+}
+</script><script>(()=>{
+let beat=0,joined=false,waiting=true,prevStop=false,prevMute=false
+const standalone=parent===window
+const send=msg=>{if(!standalone)parent.postMessage(msg,'*')}
+function check(){
+ const off=!!(paused),quiet=!!(mute)
+ if(!waiting&&quiet!==prevMute)send(quiet?'chapterMuted':'chapterOn');if(!waiting&&(off!==prevStop||quiet!==prevMute)){
+   send(off||quiet?'audioStop':'audioResume')
+   prevStop=off;prevMute=quiet
+ }
+ if(!waiting&&!joined&&!music.paused){joined=true;send('audioLive')}
+}
+function begin(secs,silent){
+ waiting=false
+ if(silent){toggle();check();return}
+ try{music.currentTime=secs;wake()}catch{}
+ check()
+}
+if(standalone)begin(0,false)
+else{
+ addEventListener('message',e=>{if(e.source===parent&&typeof e.data?.beatHub==='number')beat=e.data.beatHub;if(e.source===parent&&e.data?.musicHandoff&&waiting)begin(e.data.at,e.data.muted)})
+ send('audioRequest')
+ document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled||b.matches('#mute,#soundSwitch,#sound,[data-m],[data-pin],[data-k],[data-dir],[data-d]'))return
+ if(b.closest('#board,#bar,#controls,.station,.tool,.toolshelf,.order,.colors,.palette')||/equip\(|restock\(|slot\(|pick\(|pack\(|move\(|act\(|fx\(|sound\(/.test(b.getAttribute('onclick')||''))return
+ const t=b.textContent.trim()
+ if(!/开始|进入|继续|下一|交班|出门|上班|上工|教学|练习|接班|返回|暂停|重来|重开|档案|跳过|上一|回到|开工|听留言|看信|知道了|阅读|首页|重看|出发/.test(t))return
+ send(/下一章|首章|上工|正式|重新开始/.test(t)?'stampHub':/下一页|看信|档案|听留言/.test(t)?'paperHub':'tapHub')
+},true)
+ document.addEventListener('click',e=>{if(e.target.id==='goOn')send('audioNext')},true)
+}
+for(let type of ['pointerdown','keydown','click'])addEventListener(type,()=>{
+ if(!joined&&!waiting&&beat>0&&music.paused){music.currentTime=beat;beat=0}if(!joined&&!waiting&&!(paused)&&!(mute)){try{wake()}catch{}}
+ queueMicrotask(check)
+},true)
+setInterval(check,40)
+})()
+</script></html>
